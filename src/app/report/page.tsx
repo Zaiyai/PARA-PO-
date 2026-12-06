@@ -13,7 +13,7 @@ export default function ReportPage() {
 
   const [showEmergencyBanner, setShowEmergencyBanner] = useState(true);
   const [terminal, setTerminal] = useState("wbnhs-fti");
-  const [sidecarNumber, setSidecarNumber] = useState("WBNHS-087");
+  const [sidecarNumber, setSidecarNumber] = useState("");
   const [timestampLabel, setTimestampLabel] = useState(
     "Today, Just now (12:42 PM)"
   );
@@ -28,15 +28,9 @@ export default function ReportPage() {
     name: string;
     meta: string;
     url: string;
-  } | null>({
-    name: "wbnhs_sidecar_087.jpg",
-    meta: "Attached (1.4 MB) • Stencil visible",
-    url: DEFAULT_EVIDENCE_IMG,
-  });
+  } | null>();
 
-  const [narrative, setNarrative] = useState(
-    "Driver charged ₱35 from WBNHS to FTI even after presenting senior high school ID."
-  );
+  const [narrative, setNarrative] = useState("");
   const [isAnonymous, setIsAnonymous] = useState(true);
   const [contactSms, setContactSms] = useState("0917-542-9912");
   const [submittedCaseId, setSubmittedCaseId] = useState<string | null>(null);
@@ -532,6 +526,7 @@ export default function ReportPage() {
           <textarea
             className="w-full bg-surface-container-low text-on-surface font-body-md text-body-md rounded-lg p-space-md focus:bg-surface-container-lowest focus:outline-none transition-all shadow-inner resize-none"
             id="incident-narrative"
+            placeholder="e.g. Driver charged ₱35 from WBNHS to FTI even after presenting senior high school ID."
             maxLength={300}
             rows={3}
             value={narrative}
@@ -590,9 +585,6 @@ export default function ReportPage() {
             htmlFor="contact-sms"
           >
             <span>Mobile Phone (Optional SMS Tracker)</span>
-            <span className="font-label-sm text-label-sm text-on-surface-variant font-normal">
-              For TFRB Case # alerts
-            </span>
           </label>
           <div className="relative">
             <input

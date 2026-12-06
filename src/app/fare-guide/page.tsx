@@ -339,26 +339,6 @@ export default function FareGuidePage() {
         ))}
       </section>
 
-      {/* Visual Street Verification Evidence Card */}
-      <div className="w-full bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
-        <div className="flex items-center justify-between">
-          <h3 className="font-headline-sm text-headline-sm font-bold text-primary">
-            Official TODA Tariffs on Streets
-          </h3>
-        </div>
-        <div className="relative w-full h-36 rounded-lg overflow-hidden bg-surface-container">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            className="w-full h-full object-cover"
-            alt="A clean photorealistic snapshot of an authorized bright yellow tricycle in Taguig City Philippines parked beside a newly installed official City Government TODA fare matrix tariff metal signage under clear daylight, sharp signage details with navy blue and gold accents"
-            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZFUAePlut9VZNSc6ry770UnOwZ6I0FJGq956vp-82l6GLJ3wD_oFhgNxXSWWijfvCehQnxxqtDl59injU4CxGiXlUg00U3q337hLT95evUYp7P1wLeN2dhPWV7JcRXeClqG66KUcEC-1ZH9-w3iOumoyY4kodQc_a9bgU486xSpOZL8rWdV6Zr6sGUrTZjUz7FNrqke4vyaIg2e3J7Rbz4TiJAAHKVA9WwVkvrRdR"
-          />
-          <div className="absolute bottom-2 left-2 px-2 py-1 bg-primary/80 backdrop-blur-md rounded text-on-primary font-label-sm text-label-sm font-semibold">
-            Arca South TODA Terminal Post #02
-          </div>
-        </div>
-      </div>
-
       {/* Offline PDF Tariff & POSO Marshals Help Desk */}
       <section className="w-full grid grid-cols-1 gap-space-xs mb-2">
         <button

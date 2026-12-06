@@ -68,9 +68,7 @@ function TrackCaseInner({ initialParam }: { initialParam: string | null }) {
     getServerSnapshot
   );
 
-  const [searchQuery, setSearchQuery] = useState(
-    initialParam || "PP-TAG-2025-8841"
-  );
+  const [searchQuery, setSearchQuery] = useState(initialParam || "");
   const [selectedCase, setSelectedCase] = useState<CaseDossier | null>(null);
   const [evidenceList, setEvidenceList] = useState(INITIAL_EVIDENCE);
   const [toastMessage, setToastMessage] = useState<string | null>(null);

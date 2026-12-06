@@ -6,7 +6,7 @@ import { useLanguage } from "@/components/LanguageContext";
 
 export default function HomePage() {
   const { lang } = useLanguage();
-  const [trackCode, setTrackCode] = useState("PP-TAG-2025-8841");
+  const [trackCode, setTrackCode] = useState("");
   const [showTrackingResult, setShowTrackingResult] = useState(false);
   const [isSearching, setIsSearching] = useState(false);
   const [legalModal, setLegalModal] = useState<"privacy" | "terms" | null>(null);
