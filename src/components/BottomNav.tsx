@@ -18,7 +18,6 @@ const NAV_ITEMS = [
     icon: "assignment_late",
     labelEn: "Report",
     labelFil: "Magsumbong",
-    isHighlighted: true,
   },
   {
     href: "/track",
@@ -59,20 +58,24 @@ export function BottomNav() {
                 isActive ? "text-primary font-bold" : "text-on-surface-variant"
               }`}
             >
-              {item.isHighlighted ? (
-                <div className="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
-                  <span className="material-symbols-outlined text-[22px]">
-                    {item.icon}
-                  </span>
-                </div>
-              ) : (
-                <span className="material-symbols-outlined text-[24px]">
+              <div
+                className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors ${
+                  isActive
+                    ? "bg-secondary-container text-on-secondary-container shadow-[0_1px_8px_rgba(0,0,0,0.04)]"
+                    : "text-inherit"
+                }`}
+              >
+                <span
+                  className={`material-symbols-outlined ${
+                    isActive ? "text-[22px]" : "text-[24px]"
+                  }`}
+                >
                   {item.icon}
                 </span>
-              )}
+              </div>
               <span
                 className={`font-label-sm text-[10px] min-[360px]:text-label-sm mt-0.5 whitespace-nowrap ${
-                  item.isHighlighted ? "font-bold" : ""
+                  isActive ? "font-bold" : ""
                 }`}
               >
                 {lang === "fil" ? item.labelFil : item.labelEn}
