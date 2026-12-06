@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PARA-PO!
 
-## Getting Started
+Ang PARA PO! ay nangangahulugang 
+*“Plataporma ng Agarang Reklamo at Aksyon para sa Pasaherong Ordinaryo.”* 
 
-First, run the development server:
+Ito ay isang digital na solusyon na ginawa upang gawing simple at mabilis ang proseso ng pagharap sa mga reklamo tungkol sa traysikel—tulad ng hindi tamang bayad, mabilis na pagmamaneho, o masamang serbisyo.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Ang Problema na Aming Tinutugunan
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Maraming pasahero ang walang ligal na paraan upang magsumbong tungkol sa mga problema sa traysikel. Ang aming plataporma ay nilikha upang:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Magbigay ng madaling paraan para magsumbong tungkol sa mga isyu sa traysikel
+- Protektahan ang karapatan ng mga pasahero, lalo na ang mga estudyante na dapat makatanggap ng 20% diskwento (RA 11314)
+- Lumikha ng transparency at accountability sa industriya ng traysikel
+- Magbigay ng solusyon nang mabilis at epektibo
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Paano Gumagana ang PARA PO!?
 
-## Learn More
+- Magsumbong - Mga pasahero ay maaaring mag-submit ng mga reklamo sa pamamagitan ng aming website
+- Magtala - Ang bawat reklamo ay tumatanggap ng unique tracking number para sa monitoring
+- Magtukoy - Ang aming team ay sinusuri at sinisiguro na ang mga reklamo ay natatanggap ng tamang atensyon
+- Magtapus - Ang mga solusyon ay ipinagsasama sa mga TODA officials at mga stakeholder para sa aksyon
 
-To learn more about Next.js, take a look at the following resources:
+## Ang Aming Pangako sa Inyo
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Seguridad - Ang inyong personal na impormasyon ay protektado at naka-encrypt
+- Anonimidad - Maaari kayong magsumbong nang hindi nangangalangan kung gusto ninyo
+- Transparency - Makikita ninyo ang status ng inyong reklamo anumang oras
+- Mabilis na Respons - Nagsusumikap kami na magbigay ng tugon sa loob ng 3 araw
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Ang Likod ng Proyekto
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Ang PARA PO! ay isang capstone project ng mga estudyante mula sa Western Bicutan National High School na may layuning mapabuti ang transportasyon sa Taguig City. Kami ay nakatuon sa pagbuo ng komunidad na mas responsable at transparent.
