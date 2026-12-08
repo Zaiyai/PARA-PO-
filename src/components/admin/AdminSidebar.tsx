@@ -78,10 +78,6 @@ export function AdminSidebar({ onQuickDispatch }: AdminSidebarProps) {
           <span className="font-label-sm text-label-sm text-on-surface-variant uppercase">
             POSO Hotline
           </span>
-          <span className="inline-flex items-center gap-1.5 font-label-sm text-label-sm text-primary">
-            <span className="w-2 h-2 rounded-full bg-secondary-container animate-pulse" />
-            ONLINE
-          </span>
         </div>
         <p className="font-body-sm text-body-sm font-semibold text-on-surface">
           (02) 8555-7676
