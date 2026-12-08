@@ -441,6 +441,15 @@ export default function HomePage() {
         >
           Terms of Service
         </button>
+        <span className="font-label-sm text-label-sm text-outline-variant">
+          •
+        </span>
+        <Link
+          href="/admin"
+          className="font-label-sm text-label-sm text-primary font-semibold hover:underline"
+        >
+          Admin Portal
+        </Link>
       </footer>
 
       {legalModal && (

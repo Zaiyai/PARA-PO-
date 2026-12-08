@@ -58,11 +58,16 @@ export function Header() {
           >
             {lang === "en" ? "FIL" : "ENG"}
           </button>
-          <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0">
+          <Link
+            href="/admin"
+            aria-label="Open TFRB Admin Dashboard"
+            title="Open TFRB Admin Dashboard"
+            className="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0 hover:bg-primary-container transition-colors active:scale-95"
+          >
             <span className="material-symbols-outlined text-on-primary text-[18px]">
-              person
+              admin_panel_settings
             </span>
-          </div>
+          </Link>
         </div>
       </div>
     </header>

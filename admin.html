@@ -1,0 +1,2841 @@
+<!-- Admin Dashboard - PARA PO! Reports Queue -->
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>PARA PO! Admin — Taguig City TFRB &amp; POSO Dispatch</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary-fixed-variant": "#930002",
+            "secondary-fixed-dim": "#ffb955",
+            "on-surface-variant": "#434651",
+            "on-secondary": "#ffffff",
+            "tertiary-fixed-dim": "#ffb4a8",
+            "tertiary-container": "#840001",
+            "outline": "#747782",
+            "on-background": "#0f1c2d",
+            "tertiary-fixed": "#ffdad5",
+            "on-tertiary-fixed": "#410000",
+            "on-tertiary-container": "#ff8877",
+            "inverse-on-surface": "#eaf1ff",
+            "secondary": "#835500",
+            "surface-container-high": "#dce9ff",
+            "surface-dim": "#cddbf2",
+            "surface-container-low": "#eff4ff",
+            "surface-container": "#e6eeff",
+            "primary-container": "#0d3b85",
+            "on-secondary-container": "#6b4500",
+            "surface-container-lowest": "#ffffff",
+            "on-error": "#ffffff",
+            "on-primary": "#ffffff",
+            "on-surface": "#0f1c2d",
+            "on-secondary-fixed-variant": "#633f00",
+            "primary": "#00265f",
+            "inverse-surface": "#243143",
+            "error": "#ba1a1a",
+            "surface-variant": "#d6e3fb",
+            "surface-bright": "#f8f9ff",
+            "on-secondary-fixed": "#291800",
+            "on-primary-fixed": "#001945",
+            "inverse-primary": "#b0c6ff",
+            "secondary-fixed": "#ffddb4",
+            "surface": "#f8f9ff",
+            "on-error-container": "#93000a",
+            "surface-container-highest": "#d6e3fb",
+            "primary-fixed-dim": "#b0c6ff",
+            "on-tertiary": "#ffffff",
+            "secondary-container": "#feae2c",
+            "background": "#f8f9ff",
+            "primary-fixed": "#d9e2ff",
+            "on-primary-container": "#86a8f9",
+            "outline-variant": "#c4c6d3",
+            "tertiary": "#5a0000",
+            "surface-tint": "#385ca7",
+            "error-container": "#ffdad6",
+            "on-primary-fixed-variant": "#1a438e"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter-desktop": "2rem",
+            "margin": "1rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2.5rem",
+            "space-xs": "0.25rem",
+            "margin-tablet": "2rem",
+            "gutter": "1.25rem",
+            "space-md": "1rem",
+            "margin-desktop": "3rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "body-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "label-sm": ["JetBrains Mono"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "label-md": ["JetBrains Mono"],
+            "body-lg": ["Inter"]
+          },
+          "fontSize": {
+            "body-md": ["1rem", { "lineHeight": "1.5rem", "fontWeight": "400" }],
+            "body-sm": ["0.875rem", { "lineHeight": "1.25rem", "fontWeight": "400" }],
+            "display-lg-mobile": ["2rem", { "lineHeight": "2.5rem", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "label-sm": ["0.6875rem", { "lineHeight": "0.875rem", "letterSpacing": "0.06em", "fontWeight": "600" }],
+            "display-lg": ["3rem", { "lineHeight": "3.5rem", "letterSpacing": "-0.03em", "fontWeight": "800" }],
+            "headline-lg": ["2rem", { "lineHeight": "2.5rem", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg-mobile": ["1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "headline-md": ["1.375rem", { "lineHeight": "1.875rem", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-sm": ["1.125rem", { "lineHeight": "1.625rem", "fontWeight": "600" }],
+            "label-md": ["0.8125rem", { "lineHeight": "1.125rem", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "body-lg": ["1.125rem", { "lineHeight": "1.75rem", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<div class="min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-30 bg-surface-container-lowest dark:bg-inverse-surface shadow-sm dark:shadow-none h-16 flex items-center">
+<div class="flex justify-between items-center w-full px-6 max-w-7xl mx-auto">
+<div class="flex items-center gap-8">
+<a class="text-headline-md font-headline-md font-extrabold tracking-tight text-primary dark:text-inverse-primary flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">local_taxi</span>
+<span>PARA PO!</span>
+</a>
+<nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-6">
+<a class="text-primary dark:text-inverse-primary font-bold border-b-2 border-primary dark:border-inverse-primary pb-1 font-body-md text-body-md transition-all duration-200 active:scale-95" href="#">Incident Reports</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-body-md text-body-md px-2 py-1 rounded-lg hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-95" href="#">TODA Zones</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-body-md text-body-md px-2 py-1 rounded-lg hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-95" href="#">Fare Matrix</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-body-md text-body-md px-2 py-1 rounded-lg hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-95" href="#">Analytics</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden lg:flex items-center relative w-72">
+<span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-[20px]">search</span>
+<input class="w-full h-10 pl-10 pr-4 rounded-lg bg-surface-container-low border border-outline-variant text-body-sm font-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all" placeholder="Search Case ID, Body #, TODA..." type="text">
+</div>
+<button aria-label="Notifications" class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-error border-2 border-surface-container-lowest"></span>
+</button>
+<button aria-label="Help" class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="h-6 w-px bg-outline-variant mx-1"></div>
+<button class="flex items-center gap-2.5 p-1 pr-2 rounded-full hover:bg-surface-container-low transition-all duration-200 active:scale-95" type="button">
+<img alt="TFRB Admin Profile Avatar" class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="Professional headshot portrait of a Filipino municipal transportation administrator in a crisp navy blue Taguig City polo uniform, standing in a bright modern civic dispatch office. Natural daylight, clean light-mode background, sharp focus, trustworthy civic-tech aesthetic with subtle navy and gold accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAnNcmc8Dt21UljhrpR5Y-cdyDnz-6OIAFlpkFykqbo_j3kJVzGAm3Drqz7JVxKhf-2gutaaKIHf8H12-3JpezE7OHDgi5bq2RrYUvrxlNtBaQOu8JRG0tZsr6-2DBCGrtYSVlD6zA3JJ8rI5BFs49zJRVQnsIKMnYP40_oFHkLChpnOW1LTTL1qOZ0vzj_tyWH-TJBwG1QrFRSby35QmNia4vySb9GyW-QXcW6ps_">
+<div class="hidden xl:block text-left">
+<p class="font-body-sm text-body-sm font-semibold text-on-surface leading-none">Dir. M. Santos</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">TFRB Chief</p>
+</div>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Workspace: SideNavBar + Content + Preview Drawer -->
+<div class="flex flex-1 min-h-0">
+<!-- Left SideNavBar -->
+<aside class="hidden md:flex flex-col justify-between h-[calc(100vh-4rem)] sticky top-16 w-64 px-4 py-6 bg-surface-container-lowest dark:bg-inverse-surface border-r border-outline-variant dark:border-outline shadow-sm dark:shadow-none shrink-0 self-stretch min-h-full">
+<div class="space-y-6">
+<!-- Header Seal & Title -->
+<div class="flex items-center gap-3 px-2">
+<img alt="Taguig City TFRB Seal" class="w-10 h-10 rounded-full object-cover border border-outline-variant shrink-0" data-alt="Official circular municipal seal emblem of Taguig City Tricycle Franchising and Regulatory Board (TFRB) featuring geometric civic navy blue and tricycle gold accents on a clean white background, modern flat vector-style civic badge." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBga5j-Dc87jSK1TMey-TmcRZxoBgwbBcAK0rkOV6NeXWi6xvjEPNoAvOSrB5bjk7Kt2Y6K1EbNo3UVVwo5Mbok1yJvgVpD4jYAEqJj3flDcCzXVGExDy0Rqjc1qzZvMquey4yfKJq-NqlSLF1ekDtuIVM5IH-YJBE7TgyguacgJV_upZHII6lyhtHjt4RSUWC5mbRi7qMhKb7a89Sa0mwkpTUQGzGlS-exIASXBOjA">
+<div class="min-w-0">
+<h2 class="text-headline-sm font-headline-sm text-primary dark:text-inverse-primary truncate">PARA PO! Admin</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant truncate">TFRB &amp; POSO Dispatch</p>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav aria-label="Sidebar Navigation" class="space-y-1.5">
+<a class="flex items-center gap-3 py-2.5 pr-3 rounded-lg text-primary dark:text-inverse-primary font-bold border-l-4 border-primary dark:border-inverse-primary pl-3 bg-surface-container-low transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">assignment</span>
+<span class="font-body-sm text-body-sm">Reports Queue</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 px-3 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">local_taxi</span>
+<span class="font-body-sm text-body-sm">TODA Registry</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 px-3 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+<span class="font-body-sm text-body-sm">Fare Matrix</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 px-3 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-body-sm text-body-sm">System Settings</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Dispatch Hotline Status -->
+<div class="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant space-y-2.5">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">POSO Hotline</span>
+<span class="inline-flex items-center gap-1.5 font-label-sm text-label-sm text-primary">
+<span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse"></span>
+              ONLINE
+            </span>
+</div>
+<p class="font-body-sm text-body-sm font-semibold text-on-surface">(02) 8555-7676</p>
+<button class="w-full py-2 px-3 rounded-lg bg-primary-container text-on-primary font-body-sm text-body-sm font-semibold hover:bg-primary transition-all duration-200 active:scale-95 flex items-center justify-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[18px]">campaign</span>
+            Quick Dispatch
+          </button>
+</div>
+</aside>
+<!-- Main Content + Right Case Preview Split -->
+<main class="flex-1 min-w-0 flex flex-col xl:flex-row">
+<!-- Center Content Area -->
+<div class="flex-1 min-w-0 p-6 lg:p-8 space-y-6">
+<!-- 1. Page Header -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Submitted Incident Reports</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Review, triage, and dispatch commuter complaints across Taguig City TODA zones</p>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<button class="h-11 px-4 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-body-sm text-body-sm font-semibold hover:bg-surface-container-low transition-all duration-200 active:scale-95 flex items-center gap-2 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                Export CSV
+              </button>
+<button class="h-11 px-4 rounded-lg bg-secondary-container text-on-secondary-fixed font-body-sm text-body-sm font-bold hover:bg-secondary-fixed-dim transition-all duration-200 active:scale-95 flex items-center gap-2 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">cell_tower</span>
+                Broadcast Advisory
+              </button>
+</div>
+</div>
+<!-- 2. KPI Summary Row (4 cards) -->
+<section aria-label="KPI Summary" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Total Reports (This Month)</span>
+<span class="material-symbols-outlined text-primary text-[20px]">analytics</span>
+</div>
+<div class="mt-3 flex items-baseline justify-between">
+<span class="font-headline-lg text-headline-lg text-on-surface">167</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant">+12% vs last mo</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Pending Triage</span>
+<span class="material-symbols-outlined text-primary-container text-[20px]">pending_actions</span>
+</div>
+<div class="mt-3 flex items-baseline justify-between">
+<span class="font-headline-lg text-headline-lg text-on-surface">19</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant">Avg wait: 4.2h</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Under TODA Hearing</span>
+<span class="material-symbols-outlined text-secondary text-[20px]">gavel</span>
+</div>
+<div class="mt-3 flex items-baseline justify-between">
+<span class="font-headline-lg text-headline-lg text-on-surface">14</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant">72-hr SLA active</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Resolved &amp; Refunded</span>
+<span class="material-symbols-outlined text-primary text-[20px]">verified</span>
+</div>
+<div class="mt-3 flex items-baseline justify-between">
+<span class="font-headline-lg text-headline-lg text-on-surface">134</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed">₱18,450 refunded</span>
+</div>
+</div>
+</section>
+<!-- 3. Filter & Search Toolbar -->
+<section aria-label="Filter and Search" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm space-y-4">
+<div class="flex flex-col lg:flex-row gap-3">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="w-full h-11 pl-10 pr-4 rounded-lg bg-surface border border-outline-variant text-body-sm font-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container" id="tableSearch" placeholder="Search by Case ID, Body #, or Route..." type="text">
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<select class="h-11 px-3 rounded-lg bg-surface border border-outline-variant text-body-sm font-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container">
+<option>All TODAs</option>
+<option>WBNHS-TODA</option>
+<option>DOST-TODA</option>
+<option>SIGTODA</option>
+<option>BATODA</option>
+</select>
+<select class="h-11 px-3 rounded-lg bg-surface border border-outline-variant text-body-sm font-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container">
+<option>All Violations</option>
+<option>Overcharging</option>
+<option>Refused 20% Student Discount</option>
+<option>Reckless Driving</option>
+<option>Refusal to Convey</option>
+<option>Colorum</option>
+</select>
+<select class="h-11 px-3 rounded-lg bg-surface border border-outline-variant text-body-sm font-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container">
+<option>Oct 2025 (Last 30 Days)</option>
+<option>Last 7 Days</option>
+<option>Today</option>
+</select>
+</div>
+</div>
+<!-- Status Filter Pills -->
+<div class="flex flex-wrap items-center gap-2 pt-1 border-t border-outline-variant">
+<button class="filter-pill px-3 py-1.5 rounded-full font-label-sm text-label-sm bg-primary-container text-on-primary transition-all" data-filter="all" type="button">All (167)</button>
+<button class="filter-pill px-3 py-1.5 rounded-full font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-all" data-filter="Pending Review" type="button">Pending Review (19)</button>
+<button class="filter-pill px-3 py-1.5 rounded-full font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-all" data-filter="Under TODA Hearing" type="button">Under Hearing (14)</button>
+<button class="filter-pill px-3 py-1.5 rounded-full font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-all" data-filter="Escalated to TMO" type="button">Escalated to TMO (3)</button>
+<button class="filter-pill px-3 py-1.5 rounded-full font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-all" data-filter="Resolved" type="button">Resolved (131)</button>
+</div>
+</section>
+<!-- 4. Reports Data Table -->
+<section aria-label="Incident Reports Table" class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="py-3.5 px-4 font-label-sm text-label-sm text-on-surface-variant uppercase">Case ID</th>
+<th class="py-3.5 px-4 font-label-sm text-label-sm text-on-surface-variant uppercase">Date &amp; Time</th>
+<th class="py-3.5 px-4 font-label-sm text-label-sm text-on-surface-variant uppercase">Sidecar Body # &amp; TODA</th>
+<th class="py-3.5 px-4 font-label-sm text-label-sm text-on-surface-variant uppercase">Violation(s)</th>
+<th class="py-3.5 px-4 font-label-sm text-label-sm text-on-surface-variant uppercase">Overcharge</th>
+<th class="py-3.5 px-4 font-label-sm text-label-sm text-on-surface-variant uppercase">Status</th>
+<th class="py-3.5 px-4 font-label-sm text-label-sm text-on-surface-variant uppercase text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant" id="reportsTableBody">
+<!-- Row 1 (Selected) -->
+<tr class="report-row bg-primary-fixed/30 hover:bg-surface-container-low cursor-pointer transition-colors" data-case="#PP-TAG-2025-8841" data-narrative="Driver charged ₱35 from WBNHS to FTI even after presenting senior high school ID." data-route="WBNHS Gate 1 to FTI Terminal" data-status="Under TODA Hearing">
+<td class="py-3.5 px-4 font-label-md text-label-md text-primary font-bold whitespace-nowrap">#PP-TAG-2025-8841</td>
+<td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">Oct 28, 07:42 AM</td>
+<td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface font-medium">WBNHS-087 <span class="text-on-surface-variant font-normal">(Western Bicutan)</span></td>
+<td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface">Refused 20% Student Discount + Overcharging</td>
+<td class="py-3.5 px-4 font-label-md text-label-md text-error font-semibold whitespace-nowrap">+₱23.00</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-secondary-fixed text-on-secondary-fixed-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                        Under TODA Hearing
+                      </span>
+</td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap">
+<button class="font-body-sm text-body-sm font-semibold text-primary hover:underline" type="button">View Dossier</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="report-row hover:bg-surface-container-low cursor-pointer transition-colors" data-case="#PP-TAG-2025-8840" data-narrative="Driver demanded ₱50 for a solo trip normally priced at ₱25 on the official TODA fare matrix." data-route="Signal Village Plaza to C5 Waterfun" data-status="Pending Review">
+<td class="py-3.5 px-4 font-label-md text-label-md text-primary font-bold whitespace-nowrap">#PP-TAG-2025-8840</td>
+<td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">Oct 28, 07:15 AM</td>
+<td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface font-medium">SIG-042 <span class="text-on-surface-variant font-normal">(Signal Village)</span></td>
+<td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface">Overcharging (₱50 vs ₱25)</td>
+<td class="py-3.5 px-4 font-label-md text-label-md text-error font-semibold whitespace-nowrap">+₱25.00</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-primary-fixed text-on-primary-fixed-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+                        Pending Review
+                      </span>
+</td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap">
+<button class="font-body-sm text-body-sm font-semibold text-primary hover:underline" type="button">View Dossier</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="report-row hover:bg-surface-container-low cursor-pointer transition-colors" data-case="#PP-TAG-2025-8839" data-narrative="Driver refused to convey commuter carrying groceries despite empty sidecar." data-route="DOST Compound to Bicutan Market" data-status="Escalated to TMO">
+<td class="py-3.5 px-4 font-label-md text-label-md text-primary font-bold whitespace-nowrap">#PP-TAG-2025-8839</td>
+<td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">Oct 27, 06:50 PM</td>
+<td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface font-medium">DOST-114 <span class="text-on-surface-variant font-normal">(Upper Bicutan)</span></td>
+<td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface">Refusal to Convey (Snubbed)</td>
+<td class="py-3.5 px-4 font-label-md text-label-md text-on-surface-variant whitespace-nowrap">—</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-error-container text-on-error-container">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                        Escalated to TMO
+                      </span>
+</td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap">
+<button class="font-body-sm text-body-sm font-semibold text-primary hover:underline" type="button">View Dossier</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="report-row hover:bg-surface-container-low cursor-pointer transition-colors" data-case="#PP-TAG-2025-8838" data-narrative="Student discount honored after TODA marshal intervention; ₱3.00 refunded." data-route="Bagumbayan Proper to Lower Bicutan" data-status="Resolved">
+<td class="py-3.5 px-4 font-label-md text-label-md text-primary font-bold whitespace-nowrap">#PP-TAG-2025-8838</td>
+<td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">Oct 27, 05:20 PM</td>
+<td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface font-medium">BAT-024 <span class="text-on-surface-variant font-normal">(Bagumbayan)</span></td>
+<td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface">Refused 20% Student Discount</td>
+<td class="py-3.5 px-4 font-label-md text-label-md text-error font-semibold whitespace-nowrap">+₱3.00</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-surface-container-high text-on-primary-fixed">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                        Resolved
+                      </span>
+</td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap">
+<button class="font-body-sm text-body-sm font-semibold text-primary hover:underline" type="button">View Dossier</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="report-row hover:bg-surface-container-low cursor-pointer transition-colors" data-case="#PP-TAG-2025-8837" data-narrative="Reckless swerving and overspeeding along Levi Mariano Ave." data-route="Tuktukan Bayan to Vista Mall Taguig" data-status="Under TODA Hearing">
+<td class="py-3.5 px-4 font-label-md text-label-md text-primary font-bold whitespace-nowrap">#PP-TAG-2025-8837</td>
+<td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">Oct 27, 03:10 PM</td>
+<td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface font-medium">TUK-019 <span class="text-on-surface-variant font-normal">(Tuktukan)</span></td>
+<td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface">Reckless Driving / Speeding</td>
+<td class="py-3.5 px-4 font-label-md text-label-md text-on-surface-variant whitespace-nowrap">—</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-secondary-fixed text-on-secondary-fixed-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                        Under TODA Hearing
+                      </span>
+</td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap">
+<button class="font-body-sm text-body-sm font-semibold text-primary hover:underline" type="button">View Dossier</button>
+</td>
+</tr>
+<!-- Row 6 -->
+<tr class="report-row hover:bg-surface-container-low cursor-pointer transition-colors" data-case="#PP-TAG-2025-8836" data-narrative="Operating without valid Taguig TFRB franchise sticker and overcharging ₱15." data-route="Ligid-Tipas to Pateros Boundary" data-status="Pending Review">
+<td class="py-3.5 px-4 font-label-md text-label-md text-primary font-bold whitespace-nowrap">#PP-TAG-2025-8836</td>
+<td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">Oct 27, 01:05 PM</td>
+<td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface font-medium">TIP-008 <span class="text-on-surface-variant font-normal">(Ligid-Tipas)</span></td>
+<td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface">Colorum / Unregistered Plate</td>
+<td class="py-3.5 px-4 font-label-md text-label-md text-error font-semibold whitespace-nowrap">+₱15.00</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-primary-fixed text-on-primary-fixed-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+                        Pending Review
+                      </span>
+</td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap">
+<button class="font-body-sm text-body-sm font-semibold text-primary hover:underline" type="button">View Dossier</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+<!-- 5. Right-side Case Preview / Quick Triage Drawer -->
+<aside aria-label="Case Preview Drawer" class="w-full xl:w-96 bg-surface-container-lowest border-t xl:border-t-0 xl:border-l border-outline-variant p-6 flex flex-col justify-between shrink-0">
+<div class="space-y-5">
+<div class="flex items-start justify-between gap-2 pb-4 border-b border-outline-variant">
+<div>
+<div class="flex items-center gap-2">
+<h2 class="font-headline-sm text-headline-sm text-primary font-bold" id="drawerCaseId">#PP-TAG-2025-8841</h2>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Anonymous Complainant</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Filed Oct 28, 2025 • 07:42 AM</p>
+</div>
+</div>
+<!-- Route -->
+<div class="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant space-y-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Reported Route</span>
+<p class="font-body-sm text-body-sm font-semibold text-on-surface flex items-center gap-1.5" id="drawerRoute">
+<span class="material-symbols-outlined text-primary text-[18px]">route</span>
+                WBNHS Gate 1 to FTI Terminal
+              </p>
+</div>
+<!-- Incident Narrative -->
+<div class="space-y-1.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Incident Narrative</span>
+<p class="font-body-sm text-body-sm text-on-surface bg-surface p-3.5 rounded-xl border border-outline-variant leading-relaxed" id="drawerNarrative">
+                "Driver charged ₱35 from WBNHS to FTI even after presenting senior high school ID."
+              </p>
+</div>
+<!-- Evidence Thumbnails -->
+<div class="space-y-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Submitted Evidence (2)</span>
+<div class="grid grid-cols-2 gap-3">
+<div class="rounded-lg border border-outline-variant overflow-hidden bg-surface">
+<img alt="Sidecar Body_No.jpg" class="w-full h-24 object-cover" data-alt="Close-up daylight photograph of a Philippine public tricycle sidecar painted in civic navy blue and yellow with stenciled body number WBNHS-087 clearly visible on the metal panel, parked on a sunlit Taguig City street. Crisp documentary photo style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJS20tetNQ_AQKr3xDI3arGznMNzA8Yi0EnNGX-HljusbhwEjW3CVul3vFUiNuE0SWWePXCRGHMQrso6PzcNQtjD_sA0ik50bB9TFpnShlqcBA3tFLDhbzSmOgUGvL7BSPFJBnpeyhZarNk199lw3DFRWGk-gpwmitCPu67-M2wn2xh1heqY75YDHwtrZ787hc38QyyEkFQ5DUDiNjIptCeIb8_XK03UkTMqAJp0_I">
+<p class="px-2 py-1.5 font-label-sm text-label-sm text-on-surface-variant truncate">Sidecar Body_No.jpg</p>
+</div>
+<div class="rounded-lg border border-outline-variant overflow-hidden bg-surface">
+<img alt="Student_ID.jpg" class="w-full h-24 object-cover" data-alt="Clear flat-lay photograph of a Philippine senior high school student identification card with blurred personal photo for privacy, resting on a light-colored commuter desk. Bright natural lighting, clean civic-tech documentary aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_Zc_DmcLeOoqNNLCFuY_x7EZSkDEF1OlzBa1fWsX5gK2oTHRBo3j9ksjoWrB86nhmIAEigGc7CWzeC4JeuAKealOc5kQdJ13zYUHlxFtRXvmAhRMwheMY7tnhvlkuOHPsrEZT80ebfusYVflDe_V_bBx5fADVp8AvEu5h9Uo38p45mA9LUp-3T_ulOGx3U1Qdn0kXEuXXjUQacKv9rw_wDb7YhlpLPV4uYnLlRdgA">
+<p class="px-2 py-1.5 font-label-sm text-label-sm text-on-surface-variant truncate">Student_ID.jpg</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Admin Actions -->
+<div class="pt-6 mt-6 border-t border-outline-variant space-y-2.5">
+<button class="w-full h-11 px-4 rounded-lg bg-primary-container text-on-primary font-body-sm text-body-sm font-bold hover:bg-primary transition-all duration-200 active:scale-95 flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]">send</span>
+              Transmit Summons to TODA
+            </button>
+<button class="w-full h-11 px-4 rounded-lg bg-error-container text-on-error-container font-body-sm text-body-sm font-bold hover:bg-error hover:text-on-error transition-all duration-200 active:scale-95 flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]">report</span>
+              Escalate to TMO
+            </button>
+<button class="w-full h-11 px-4 rounded-lg bg-secondary-container text-on-secondary-fixed font-body-sm text-body-sm font-bold hover:bg-secondary-fixed-dim transition-all duration-200 active:scale-95 flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]">task_alt</span>
+              Mark Resolved &amp; Issue Refund
+            </button>
+</div>
+</aside>
+</main>
+</div>
+</div>
+<script>
+    const rows1 = document.querySelectorAll('.report-row');
+    const drawerCaseId = document.getElementById('drawerCaseId');
+    const drawerRoute = document.getElementById('drawerRoute');
+    const drawerNarrative = document.getElementById('drawerNarrative');
+    const filterPills1 = document.querySelectorAll('.filter-pill');
+    const tableSearch = document.getElementById('tableSearch');
+
+    rows1.forEach(row => {
+      row.addEventListener('click', () => {
+        rows1.forEach(r => r.classList.remove('bg-primary-fixed/30'));
+        row.classList.add('bg-primary-fixed/30');
+        drawerCaseId.textContent = row.dataset.case;
+        drawerRoute.innerHTML = `<span class="material-symbols-outlined text-primary text-[18px]">route</span>${row.dataset.route}`;
+        drawerNarrative.textContent = `"${row.dataset.narrative}"`;
+      });
+    });
+
+    filterPills1.forEach(pill => {
+      pill.addEventListener('click', () => {
+        filterPills1.forEach(p => {
+          p.classList.remove('bg-primary-container', 'text-on-primary');
+          p.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+        });
+        pill.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+        pill.classList.add('bg-primary-container', 'text-on-primary');
+
+        const filter = pill.dataset.filter;
+        rows1.forEach(row => {
+          if (filter === 'all' || row.dataset.status === filter) {
+            row.style.display = '';
+          } else {
+            row.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    tableSearch.addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase();
+      rows1.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(q) ? '' : 'none';
+      });
+    });
+  </script>
+
+
+</body></html>
+
+<!-- Admin Dashboard - PARA PO! TODA Registry -->
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PARA PO! — TODA Registry &amp; Franchise Directory</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "error": "#ba1a1a",
+            "on-primary-fixed": "#001945",
+            "surface": "#f8f9ff",
+            "inverse-primary": "#b0c6ff",
+            "surface-variant": "#d6e3fb",
+            "surface-container": "#e6eeff",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#eff4ff",
+            "background": "#f8f9ff",
+            "on-surface": "#0f1c2d",
+            "primary-fixed": "#d9e2ff",
+            "on-error": "#ffffff",
+            "secondary": "#835500",
+            "outline": "#747782",
+            "secondary-fixed": "#ffddb4",
+            "secondary-container": "#feae2c",
+            "on-background": "#0f1c2d",
+            "primary-fixed-dim": "#b0c6ff",
+            "on-tertiary-fixed-variant": "#930002",
+            "on-secondary": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "tertiary-container": "#840001",
+            "error-container": "#ffdad6",
+            "surface-tint": "#385ca7",
+            "on-surface-variant": "#434651",
+            "tertiary": "#5a0000",
+            "primary-container": "#0d3b85",
+            "on-primary-container": "#86a8f9",
+            "on-secondary-fixed-variant": "#633f00",
+            "on-primary-fixed-variant": "#1a438e",
+            "on-tertiary-container": "#ff8877",
+            "on-primary": "#ffffff",
+            "on-error-container": "#93000a",
+            "outline-variant": "#c4c6d3",
+            "tertiary-fixed-dim": "#ffb4a8",
+            "on-secondary-container": "#6b4500",
+            "inverse-surface": "#243143",
+            "on-tertiary-fixed": "#410000",
+            "inverse-on-surface": "#eaf1ff",
+            "tertiary-fixed": "#ffdad5",
+            "surface-dim": "#cddbf2",
+            "surface-container-highest": "#d6e3fb",
+            "primary": "#00265f",
+            "secondary-fixed-dim": "#ffb955",
+            "surface-container-high": "#dce9ff",
+            "on-secondary-fixed": "#291800",
+            "surface-bright": "#f8f9ff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "gutter-desktop": "2rem",
+            "margin": "1rem",
+            "margin-tablet": "2rem",
+            "gutter": "1.25rem",
+            "space-xs": "0.25rem",
+            "margin-desktop": "3rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2.5rem"
+          },
+          "fontFamily": {
+            "label-md": ["JetBrains Mono"],
+            "label-sm": ["JetBrains Mono"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "body-sm": ["Inter"]
+          },
+          "fontSize": {
+            "label-md": ["0.8125rem", { "lineHeight": "1.125rem", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "label-sm": ["0.6875rem", { "lineHeight": "0.875rem", "letterSpacing": "0.06em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "headline-lg": ["2rem", { "lineHeight": "2.5rem", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["1rem", { "lineHeight": "1.5rem", "fontWeight": "400" }],
+            "display-lg": ["3rem", { "lineHeight": "3.5rem", "letterSpacing": "-0.03em", "fontWeight": "800" }],
+            "headline-md": ["1.375rem", { "lineHeight": "1.875rem", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-lg-mobile": ["2rem", { "lineHeight": "2.5rem", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "headline-sm": ["1.125rem", { "lineHeight": "1.625rem", "fontWeight": "600" }],
+            "body-lg": ["1.125rem", { "lineHeight": "1.75rem", "fontWeight": "400" }],
+            "body-sm": ["0.875rem", { "lineHeight": "1.25rem", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline shadow-sm dark:shadow-none sticky top-0 z-30 h-16 flex items-center">
+<div class="flex justify-between items-center w-full px-6 max-w-7xl mx-auto gap-4">
+<!-- Brand & Nav Links -->
+<div class="flex items-center gap-8">
+<a class="flex items-center gap-2.5 shrink-0" href="#">
+<div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-lg" data-icon="local_taxi">local_taxi</span>
+</div>
+<span class="text-headline-md font-headline-md text-primary dark:text-inverse-primary font-extrabold tracking-tight">PARA PO!</span>
+</a>
+<nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-6">
+<a class="text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-95 px-2 py-1 rounded text-body-sm font-body-sm font-medium" href="#">Incident Reports</a>
+<a class="text-primary dark:text-inverse-primary font-bold border-b-2 border-primary dark:border-inverse-primary pb-1 transition-all duration-200 active:scale-95 text-body-sm font-body-sm" href="#">TODA Zones</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-95 px-2 py-1 rounded text-body-sm font-body-sm font-medium" href="#">Fare Matrix</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-95 px-2 py-1 rounded text-body-sm font-body-sm font-medium" href="#">Analytics</a>
+</nav>
+</div>
+<!-- Right Cluster: Search, Actions, Profile -->
+<div class="flex items-center gap-3">
+<div class="relative hidden lg:block w-72">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg" data-icon="search">search</span>
+<input class="w-full h-9 pl-9 pr-3 rounded-lg border border-outline-variant bg-surface-container-low text-body-sm font-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all" placeholder="Search TODA name, code, president, or barangay..." type="text"/>
+</div>
+<button aria-label="Notifications" class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all duration-200 active:scale-95 relative" type="button">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error"></span>
+</button>
+<button aria-label="Help" class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<div class="h-6 w-px bg-outline-variant hidden sm:block"></div>
+<div class="flex items-center gap-2.5 pl-1">
+<img alt="TFRB Admin Profile Avatar" class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="A clean, professional studio portrait of a Filipino male civic transportation director in his late forties wearing a crisp navy blue collared polo barong with a subtle Taguig City governance lapel pin, soft natural daylight, neutral off-white background, modern civic-tech aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuABl-0t1sSlODH3okv4C22sLugeIoFwN-tzaDPgDfAoBvfjPb-hIoved5Hda5qbM8dhle42wHdgDp0b8gxsOQwzX2_g-OZfhD0-WduFiE-0CkDMZN-5WJQpmwFZtElfx674pxq5PnM2B8ZgQEH1lHw2kYISCehcgrokO6u5GsQq-0n6U_IgRP1rqClHSDG6GnnzNRy34yJ3OLxoPuDVmIkrtu3liVNhqW2Ve9V6q74x"/>
+<div class="hidden sm:flex flex-col">
+<span class="text-body-sm font-body-sm font-semibold text-on-surface leading-tight">Dir. M. Santos</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">TFRB Chief</span>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Shell: SideNavBar + Content Canvas -->
+<div class="flex flex-1 max-w-7xl w-full mx-auto">
+<!-- SideNavBar (Desktop) -->
+<aside class="hidden md:flex bg-surface-container-lowest dark:bg-inverse-surface border-r border-outline-variant dark:border-outline shadow-sm dark:shadow-none shrink-0">
+<div class="flex flex-col justify-between h-full w-64 px-4 py-6">
+<div class="space-y-6">
+<!-- Sidebar Header -->
+<div class="flex items-center gap-3 px-2">
+<img alt="Taguig City TFRB Seal" class="w-10 h-10 rounded-full object-cover border border-outline-variant shrink-0" data-alt="Official circular civic seal emblem for Taguig City Tricycle Franchising and Regulatory Board featuring a stylized navy blue and tricycle gold geometric shield with a modern transit wheel motif on a crisp white background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuANk3KgYZaY-90hqJbLzv-QQowf6vsLqWlIVNeFgrkG73ZHWITGVqBo57WNoljnkiY1W2gw88ViOAwagWdPjcY_3h3C7heBPUaJqQVglbV5AqTB8Jjb3X_48VQg2G_dbz8OrM3gh09nlIW2h8ixwRcqG5KvvO3_z4ZKU6KPcPo5U3uIoxFMYejr8QL_d9v9Rfo-RBaAI3xgqoH8QJ_-R8jkhLx5nheUGZdehVchk6vv"/>
+<div>
+<h2 class="text-headline-sm font-headline-sm text-primary dark:text-inverse-primary leading-tight">PARA PO! Admin</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant text-xs">TFRB &amp; POSO Dispatch</p>
+</div>
+</div>
+<!-- Sidebar Navigation Tabs -->
+<nav aria-label="Sidebar Navigation" class="space-y-1.5">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-95 text-body-sm font-body-sm font-medium" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="assignment">assignment</span>
+<span>Reports Queue</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-r-lg text-primary dark:text-inverse-primary font-bold border-l-4 border-primary dark:border-inverse-primary pl-3 bg-surface-container-low/60 transition-all duration-200 active:scale-95 text-body-sm font-body-sm" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="local_taxi" data-weight="fill" style="font-variation-settings: 'FILL' 1;">local_taxi</span>
+<span>TODA Registry</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-95 text-body-sm font-body-sm font-medium" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="payments">payments</span>
+<span>Fare Matrix</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-95 text-body-sm font-body-sm font-medium" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="settings">settings</span>
+<span>System Settings</span>
+</a>
+</nav>
+</div>
+<!-- POSO Hotline / Quick Dispatch Footer Card -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-4 space-y-2.5">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-lg" data-icon="support_agent">support_agent</span>
+<span class="text-label-sm font-label-sm uppercase tracking-wider">POSO Hotline</span>
+</div>
+<p class="text-headline-sm font-headline-sm text-on-surface font-bold tracking-tight">(02) 8555-7676</p>
+<button class="w-full py-2 px-3 rounded-lg bg-primary text-on-primary text-label-md font-label-md font-semibold hover:bg-primary-container transition-all duration-200 active:scale-95 flex items-center justify-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-base" data-icon="bolt">bolt</span>
+<span>Quick Dispatch</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 p-4 sm:p-6 lg:p-8 space-y-6 overflow-x-hidden">
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="space-y-1">
+<h1 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg-mobile md:font-headline-lg text-on-surface">TODA Registry &amp; Franchise Directory</h1>
+<p class="text-body-sm font-body-sm text-on-surface-variant max-w-2xl">Manage registered Tricycle Operators and Drivers Associations, franchise compliance, and terminal assignments across Taguig City.</p>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<button class="h-11 px-4 rounded-lg bg-secondary-container text-on-secondary-fixed font-label-md text-label-md font-semibold hover:bg-secondary-fixed-dim transition-all duration-200 active:scale-95 flex items-center gap-2 shadow-sm" type="button">
+<span class="material-symbols-outlined text-lg" data-icon="download">download</span>
+<span>Export Registry</span>
+</button>
+<button class="h-11 px-5 rounded-lg bg-primary text-on-primary font-label-md text-label-md font-semibold hover:bg-primary-container transition-all duration-200 active:scale-95 flex items-center gap-2 shadow-sm" type="button">
+<span>+ Register New TODA</span>
+</button>
+</div>
+</div>
+<!-- KPI Summary Row (4 Cards) -->
+<section aria-label="Registry Key Performance Indicators" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+<!-- KPI 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 shadow-sm flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase">REGISTERED TODAs</span>
+<span class="material-symbols-outlined text-primary text-xl" data-icon="groups">groups</span>
+</div>
+<div class="flex items-baseline justify-between gap-2">
+<span class="text-headline-lg font-headline-lg text-on-surface">38</span>
+<span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed text-label-sm font-label-sm">District 1 &amp; 2</span>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 shadow-sm flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase">ACTIVE FRANCHISED UNITS</span>
+<span class="material-symbols-outlined text-primary text-xl" data-icon="two_wheeler">two_wheeler</span>
+</div>
+<div class="flex items-baseline justify-between gap-2">
+<span class="text-headline-lg font-headline-lg text-on-surface">4,210</span>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-low text-primary text-label-sm font-label-sm">+45 this quarter</span>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 shadow-sm flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase">COMPLIANT STANDING</span>
+<span class="material-symbols-outlined text-primary text-xl" data-icon="verified">verified</span>
+</div>
+<div class="flex items-baseline justify-between gap-2">
+<span class="text-headline-lg font-headline-lg text-on-surface">35</span>
+<span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed text-label-sm font-label-sm">92.1% Tarifa posted</span>
+</div>
+</div>
+<!-- KPI 4 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 shadow-sm flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase">UNDER SUSPENSION / PROBATION</span>
+<span class="material-symbols-outlined text-error text-xl" data-icon="gavel">gavel</span>
+</div>
+<div class="flex items-baseline justify-between gap-2">
+<span class="text-headline-lg font-headline-lg text-error">3</span>
+<span class="px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container text-label-sm font-label-sm">Pending TMO review</span>
+</div>
+</div>
+</section>
+<!-- Filter & Search Bar -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-1">
+<div class="relative flex-1 max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg" data-icon="search">search</span>
+<input class="w-full h-11 pl-10 pr-3 rounded-lg border border-outline-variant bg-surface text-body-sm font-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15" id="tableSearchInput" placeholder="Filter by TODA code, name, or barangay..." type="text"/>
+</div>
+<select class="h-11 px-3 rounded-lg border border-outline-variant bg-surface text-body-sm font-body-sm text-on-surface focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15" id="districtFilter">
+<option value="all">All Districts</option>
+<option value="District 1">District 1</option>
+<option value="District 2">District 2</option>
+</select>
+</div>
+<!-- Standing Filter Pills -->
+<div class="flex flex-wrap items-center gap-2" id="standingFilters">
+<button class="filter-pill px-3.5 py-1.5 rounded-full text-label-sm font-label-sm bg-primary text-on-primary transition-all" data-filter="all" type="button">All (38)</button>
+<button class="filter-pill px-3.5 py-1.5 rounded-full text-label-sm font-label-sm bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-all" data-filter="Good Standing" type="button">Good Standing (35)</button>
+<button class="filter-pill px-3.5 py-1.5 rounded-full text-label-sm font-label-sm bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-all" data-filter="Probation" type="button">Probation (2)</button>
+<button class="filter-pill px-3.5 py-1.5 rounded-full text-label-sm font-label-sm bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-all" data-filter="Suspended" type="button">Suspended (1)</button>
+</div>
+</section>
+<!-- Main Workspace: TODA Registry Table + Right-hand Inspection Panel -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+<!-- Left/Center: TODA Registry Table -->
+<div class="xl:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="py-3.5 px-4 text-label-sm font-label-sm text-on-surface-variant uppercase">TODA CODE &amp; NAME</th>
+<th class="py-3.5 px-4 text-label-sm font-label-sm text-on-surface-variant uppercase">DISTRICT &amp; BARANGAY</th>
+<th class="py-3.5 px-4 text-label-sm font-label-sm text-on-surface-variant uppercase">PRESIDENT / MARSHAL</th>
+<th class="py-3.5 px-4 text-label-sm font-label-sm text-on-surface-variant uppercase">ACTIVE UNITS</th>
+<th class="py-3.5 px-4 text-label-sm font-label-sm text-on-surface-variant uppercase">COMPLIANCE STATUS</th>
+<th class="py-3.5 px-4 text-label-sm font-label-sm text-on-surface-variant uppercase">OPEN COMPLAINTS</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant text-body-sm font-body-sm" id="todaTableBody">
+<!-- Row 1: WBNHS-TODA (Selected by default) -->
+<tr class="toda-row bg-surface-container-low/70 cursor-pointer hover:bg-surface-container-low transition-colors" data-code="WBNHS-TODA">
+<td class="py-4 px-4">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary font-bold">WBNHS-TODA</span>
+<span class="text-on-surface font-medium">Western Bicutan NHS TODA</span>
+</div>
+</td>
+<td class="py-4 px-4 text-on-surface-variant">District 2 • Western Bicutan</td>
+<td class="py-4 px-4 text-on-surface">Pres. R. Villanueva</td>
+<td class="py-4 px-4 font-label-md text-label-md text-on-surface">142 units</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed text-label-sm font-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                      Good Standing
+                    </span>
+</td>
+<td class="py-4 px-4 font-label-md text-label-md text-on-surface-variant">2 active</td>
+</tr>
+<!-- Row 2: SIG-TODA -->
+<tr class="toda-row cursor-pointer hover:bg-surface-container-low transition-colors" data-code="SIG-TODA">
+<td class="py-4 px-4">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary font-bold">SIG-TODA</span>
+<span class="text-on-surface font-medium">Signal Village TODA</span>
+</div>
+</td>
+<td class="py-4 px-4 text-on-surface-variant">District 2 • Central Signal</td>
+<td class="py-4 px-4 text-on-surface">Pres. E. Mendoza</td>
+<td class="py-4 px-4 font-label-md text-label-md text-on-surface">210 units</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed text-label-sm font-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                      Probation
+                    </span>
+</td>
+<td class="py-4 px-4 font-label-md text-label-md text-error font-semibold">5 active</td>
+</tr>
+<!-- Row 3: DOST-TODA -->
+<tr class="toda-row cursor-pointer hover:bg-surface-container-low transition-colors" data-code="DOST-TODA">
+<td class="py-4 px-4">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary font-bold">DOST-TODA</span>
+<span class="text-on-surface font-medium">DOST Compound TODA</span>
+</div>
+</td>
+<td class="py-4 px-4 text-on-surface-variant">District 2 • Upper Bicutan</td>
+<td class="py-4 px-4 text-on-surface">Pres. L. Bautista</td>
+<td class="py-4 px-4 font-label-md text-label-md text-on-surface">88 units</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed text-label-sm font-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                      Good Standing
+                    </span>
+</td>
+<td class="py-4 px-4 font-label-md text-label-md text-on-surface-variant">0 active</td>
+</tr>
+<!-- Row 4: BATODA -->
+<tr class="toda-row cursor-pointer hover:bg-surface-container-low transition-colors" data-code="BATODA">
+<td class="py-4 px-4">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary font-bold">BATODA</span>
+<span class="text-on-surface font-medium">Bagumbayan TODA</span>
+</div>
+</td>
+<td class="py-4 px-4 text-on-surface-variant">District 1 • Bagumbayan</td>
+<td class="py-4 px-4 text-on-surface">Pres. A. Dela Cruz</td>
+<td class="py-4 px-4 font-label-md text-label-md text-on-surface">142 units</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed text-label-sm font-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                      Good Standing
+                    </span>
+</td>
+<td class="py-4 px-4 font-label-md text-label-md text-on-surface-variant">1 active</td>
+</tr>
+<!-- Row 5: TUK-TODA -->
+<tr class="toda-row cursor-pointer hover:bg-surface-container-low transition-colors" data-code="TUK-TODA">
+<td class="py-4 px-4">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary font-bold">TUK-TODA</span>
+<span class="text-on-surface font-medium">Tuktukan Poblacion TODA</span>
+</div>
+</td>
+<td class="py-4 px-4 text-on-surface-variant">District 1 • Tuktukan</td>
+<td class="py-4 px-4 text-on-surface">Pres. J. Reyes</td>
+<td class="py-4 px-4 font-label-md text-label-md text-on-surface">95 units</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container text-on-error-container text-label-sm font-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                      Suspended
+                    </span>
+</td>
+<td class="py-4 px-4 font-label-md text-label-md text-error font-semibold">4 active</td>
+</tr>
+<!-- Row 6: TIP-TODA -->
+<tr class="toda-row cursor-pointer hover:bg-surface-container-low transition-colors" data-code="TIP-TODA">
+<td class="py-4 px-4">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary font-bold">TIP-TODA</span>
+<span class="text-on-surface font-medium">Ligid-Tipas TODA</span>
+</div>
+</td>
+<td class="py-4 px-4 text-on-surface-variant">District 1 • Ligid-Tipas</td>
+<td class="py-4 px-4 text-on-surface">Pres. C. Soriano</td>
+<td class="py-4 px-4 font-label-md text-label-md text-on-surface">64 units</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed text-label-sm font-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                      Good Standing
+                    </span>
+</td>
+<td class="py-4 px-4 font-label-md text-label-md text-on-surface-variant">0 active</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Right-hand Detail / Inspection Panel -->
+<aside class="xl:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm p-6 space-y-6" id="inspectionPanel">
+<!-- Panel Header -->
+<div class="space-y-3 border-b border-outline-variant pb-5">
+<div class="flex items-center justify-between gap-2">
+<span class="px-2.5 py-1 rounded-md bg-primary text-on-primary text-label-sm font-label-sm" id="panelCode">WBNHS-TODA</span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed text-label-sm font-label-sm" id="panelStatus">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                Good Standing
+              </span>
+</div>
+<h2 class="text-headline-md font-headline-md text-on-surface" id="panelTitle">WBNHS-TODA — Western Bicutan NHS TODA</h2>
+<div class="flex items-start gap-2 text-body-sm font-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-lg shrink-0" data-icon="location_on">location_on</span>
+<span id="panelLocation">WBNHS Gate 1 to FTI Terminal, Zone 4-A</span>
+</div>
+</div>
+<!-- Leadership & Dispatch Contact -->
+<div class="space-y-3">
+<h3 class="text-label-sm font-label-sm text-on-surface-variant uppercase">Leadership &amp; Dispatch Contact</h3>
+<div class="bg-surface-container-low rounded-lg p-4 space-y-2.5 text-body-sm font-body-sm">
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant">President</span>
+<span class="font-semibold text-on-surface" id="panelPresident">Pres. R. Villanueva</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant">Contact</span>
+<span class="font-label-sm text-label-sm text-primary" id="panelContact">(02) 8789-3200 loc 402</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant">Office Hours</span>
+<span class="text-on-surface" id="panelHours">Mon-Sat, 6:00 AM - 8:00 PM</span>
+</div>
+</div>
+</div>
+<!-- Franchise & Tarifa Compliance -->
+<div class="space-y-3">
+<h3 class="text-label-sm font-label-sm text-on-surface-variant uppercase">Franchise &amp; Tarifa Compliance</h3>
+<ul class="space-y-2.5 text-body-sm font-body-sm">
+<li class="flex items-center gap-2.5 text-on-surface">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="check_circle">check_circle</span>
+<span id="panelUnits">142 Registered Sidecars</span>
+</li>
+<li class="flex items-center gap-2.5 text-on-surface">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="verified_user">verified_user</span>
+<span id="panelTarifa">2025 Official Tarifa: Verified &amp; Posted</span>
+</li>
+<li class="flex items-center gap-2.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-on-surface-variant text-lg" data-icon="event">event</span>
+<span id="panelInspection">Last Inspection: Oct 15, 2025</span>
+</li>
+</ul>
+</div>
+<!-- Recent Incidents Summary -->
+<div class="border-l-4 border-primary bg-surface-container-low rounded-r-lg p-4 space-y-1">
+<span class="text-label-sm font-label-sm text-primary uppercase">Recent Incidents Summary</span>
+<p class="text-body-sm font-body-sm text-on-surface font-medium" id="panelIncidents">19 total reports this month • 94.7% resolved within 72h</p>
+</div>
+<!-- Action Buttons -->
+<div class="space-y-2.5 pt-2">
+<button class="w-full h-11 rounded-lg bg-primary text-on-primary text-label-md font-label-md font-semibold hover:bg-primary-container transition-all duration-200 active:scale-95 flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-lg" data-icon="visibility">visibility</span>
+<span>View Assigned Units</span>
+</button>
+<button class="w-full h-11 rounded-lg bg-secondary-container text-on-secondary-fixed text-label-md font-label-md font-semibold hover:bg-secondary-fixed-dim transition-all duration-200 active:scale-95 flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-lg" data-icon="description">description</span>
+<span>Issue Compliance Notice</span>
+</button>
+<button class="w-full h-11 rounded-lg border border-error text-error text-label-md font-label-md font-semibold hover:bg-error-container/50 transition-all duration-200 active:scale-95 flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-lg" data-icon="block">block</span>
+<span>Suspend Franchise</span>
+</button>
+</div>
+</aside>
+</div>
+</main>
+</div>
+<script>
+    const todaDetails = {
+      "WBNHS-TODA": {
+        code: "WBNHS-TODA",
+        title: "WBNHS-TODA — Western Bicutan NHS TODA",
+        status: "Good Standing",
+        location: "WBNHS Gate 1 to FTI Terminal, Zone 4-A",
+        president: "Pres. R. Villanueva",
+        contact: "(02) 8789-3200 loc 402",
+        hours: "Mon-Sat, 6:00 AM - 8:00 PM",
+        units: "142 Registered Sidecars",
+        tarifa: "2025 Official Tarifa: Verified & Posted",
+        inspection: "Last Inspection: Oct 15, 2025",
+        incidents: "19 total reports this month • 94.7% resolved within 72h"
+      },
+      "SIG-TODA": {
+        code: "SIG-TODA",
+        title: "SIG-TODA — Signal Village TODA",
+        status: "Probation",
+        location: "Signal Village Market to C5 Service Rd, Zone 2-B",
+        president: "Pres. E. Mendoza",
+        contact: "(02) 8837-4410 loc 118",
+        hours: "Mon-Sun, 5:30 AM - 9:00 PM",
+        units: "210 Registered Sidecars",
+        tarifa: "2025 Official Tarifa: Partial Compliance (84%)",
+        inspection: "Last Inspection: Oct 02, 2025",
+        incidents: "34 total reports this month • 76.5% resolved within 72h"
+      },
+      "DOST-TODA": {
+        code: "DOST-TODA",
+        title: "DOST-TODA — DOST Compound TODA",
+        status: "Good Standing",
+        location: "DOST Main Gate to Bicutan Interchange, Zone 3-A",
+        president: "Pres. L. Bautista",
+        contact: "(02) 8838-9102 loc 205",
+        hours: "Mon-Sat, 6:00 AM - 7:30 PM",
+        units: "88 Registered Sidecars",
+        tarifa: "2025 Official Tarifa: Verified & Posted",
+        inspection: "Last Inspection: Oct 18, 2025",
+        incidents: "4 total reports this month • 100% resolved within 72h"
+      },
+      "BATODA": {
+        code: "BATODA",
+        title: "BATODA — Bagumbayan TODA",
+        status: "Good Standing",
+        location: "Bagumbayan Plaza to Manuel L. Quezon Ave, Zone 1-C",
+        president: "Pres. A. Dela Cruz",
+        contact: "(02) 8839-2214 loc 310",
+        hours: "Mon-Sat, 6:00 AM - 8:00 PM",
+        units: "142 Registered Sidecars",
+        tarifa: "2025 Official Tarifa: Verified & Posted",
+        inspection: "Last Inspection: Oct 11, 2025",
+        incidents: "11 total reports this month • 90.9% resolved within 72h"
+      },
+      "TUK-TODA": {
+        code: "TUK-TODA",
+        title: "TUK-TODA — Tuktukan Poblacion TODA",
+        status: "Suspended",
+        location: "Tuktukan Barangay Hall to Levi Mariano Ave, Zone 1-A",
+        president: "Pres. J. Reyes",
+        contact: "(02) 8642-1190 loc 104",
+        hours: "Mon-Fri, 7:00 AM - 5:00 PM",
+        units: "95 Registered Sidecars",
+        tarifa: "2025 Official Tarifa: Pending Re-inspection",
+        inspection: "Last Inspection: Sep 24, 2025",
+        incidents: "28 total reports this month • 64.2% resolved within 72h"
+      },
+      "TIP-TODA": {
+        code: "TIP-TODA",
+        title: "TIP-TODA — Ligid-Tipas TODA",
+        status: "Good Standing",
+        location: "Tipas Church Terminal to Cayetano Blvd, Zone 1-D",
+        president: "Pres. C. Soriano",
+        contact: "(02) 8643-5521 loc 209",
+        hours: "Mon-Sat, 6:00 AM - 8:00 PM",
+        units: "64 Registered Sidecars",
+        tarifa: "2025 Official Tarifa: Verified & Posted",
+        inspection: "Last Inspection: Oct 19, 2025",
+        incidents: "3 total reports this month • 100% resolved within 72h"
+      }
+    };
+
+    const rows = document.querySelectorAll(".toda-row");
+    rows.forEach(row => {
+      row.addEventListener("click", () => {
+        rows.forEach(r => r.classList.remove("bg-surface-container-low/70"));
+        row.classList.add("bg-surface-container-low/70");
+
+        const data = todaDetails[row.dataset.code];
+        if (!data) return;
+
+        document.getElementById("panelCode").textContent = data.code;
+        document.getElementById("panelTitle").textContent = data.title;
+        document.getElementById("panelLocation").textContent = data.location;
+        document.getElementById("panelPresident").textContent = data.president;
+        document.getElementById("panelContact").textContent = data.contact;
+        document.getElementById("panelHours").textContent = data.hours;
+        document.getElementById("panelUnits").textContent = data.units;
+        document.getElementById("panelTarifa").textContent = data.tarifa;
+        document.getElementById("panelInspection").textContent = data.inspection;
+        document.getElementById("panelIncidents").textContent = data.incidents;
+
+        const statusEl = document.getElementById("panelStatus");
+        if (data.status === "Good Standing") {
+          statusEl.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed text-label-sm font-label-sm";
+          statusEl.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Good Standing';
+        } else if (data.status === "Probation") {
+          statusEl.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed text-label-sm font-label-sm";
+          statusEl.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Probation';
+        } else {
+          statusEl.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container text-on-error-container text-label-sm font-label-sm";
+          statusEl.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-error"></span> Suspended';
+        }
+      });
+    });
+
+    const filterPills = document.querySelectorAll(".filter-pill");
+    filterPills.forEach(pill => {
+      pill.addEventListener("click", () => {
+        filterPills.forEach(p => {
+          p.classList.remove("bg-primary", "text-on-primary");
+          p.classList.add("bg-surface-container-low", "text-on-surface-variant");
+        });
+        pill.classList.remove("bg-surface-container-low", "text-on-surface-variant");
+        pill.classList.add("bg-primary", "text-on-primary");
+
+        const filter = pill.dataset.filter;
+        rows.forEach(row => {
+          const status = todaDetails[row.dataset.code]?.status;
+          row.style.display = (filter === "all" || status === filter) ? "" : "none";
+        });
+      });
+    });
+  </script>
+</body></html>
+
+<!-- Admin Dashboard - PARA PO! Fare Matrix -->
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PARA PO! Admin — Official Fare Matrix &amp; Tariff Ordinance | Taguig City TFRB &amp; POSO</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface": "#f8f9ff",
+            "on-secondary-fixed": "#291800",
+            "on-error-container": "#93000a",
+            "surface-container-lowest": "#ffffff",
+            "primary-fixed-dim": "#b0c6ff",
+            "on-tertiary-container": "#ff8877",
+            "on-secondary": "#ffffff",
+            "outline-variant": "#c4c6d3",
+            "on-primary-fixed": "#001945",
+            "secondary-fixed": "#ffddb4",
+            "primary-fixed": "#d9e2ff",
+            "on-tertiary": "#ffffff",
+            "tertiary": "#5a0000",
+            "on-tertiary-fixed-variant": "#930002",
+            "on-secondary-container": "#6b4500",
+            "outline": "#747782",
+            "on-primary": "#ffffff",
+            "surface-variant": "#d6e3fb",
+            "surface-container-high": "#dce9ff",
+            "surface-container-low": "#eff4ff",
+            "inverse-surface": "#243143",
+            "tertiary-fixed": "#ffdad5",
+            "on-tertiary-fixed": "#410000",
+            "surface-container-highest": "#d6e3fb",
+            "on-primary-fixed-variant": "#1a438e",
+            "on-secondary-fixed-variant": "#633f00",
+            "primary-container": "#0d3b85",
+            "background": "#f8f9ff",
+            "error": "#ba1a1a",
+            "surface-tint": "#385ca7",
+            "tertiary-fixed-dim": "#ffb4a8",
+            "on-primary-container": "#86a8f9",
+            "on-background": "#0f1c2d",
+            "error-container": "#ffdad6",
+            "surface-bright": "#f8f9ff",
+            "inverse-primary": "#b0c6ff",
+            "tertiary-container": "#840001",
+            "on-surface": "#0f1c2d",
+            "on-surface-variant": "#434651",
+            "secondary": "#835500",
+            "inverse-on-surface": "#eaf1ff",
+            "on-error": "#ffffff",
+            "surface-container": "#e6eeff",
+            "surface-dim": "#cddbf2",
+            "secondary-fixed-dim": "#ffb955",
+            "primary": "#00265f",
+            "secondary-container": "#feae2c"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "space-xl": "2.5rem",
+            "space-md": "1rem",
+            "gutter-desktop": "2rem",
+            "margin-tablet": "2rem",
+            "margin": "1rem",
+            "space-xs": "0.25rem",
+            "gutter": "1.25rem",
+            "space-sm": "0.5rem",
+            "margin-desktop": "3rem"
+          },
+          "fontFamily": {
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "body-sm": ["Inter"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "label-sm": ["JetBrains Mono"],
+            "label-md": ["JetBrains Mono"],
+            "headline-sm": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-lg-mobile": ["1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "headline-md": ["1.375rem", { "lineHeight": "1.875rem", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-md": ["1rem", { "lineHeight": "1.5rem", "fontWeight": "400" }],
+            "headline-lg": ["2rem", { "lineHeight": "2.5rem", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["1.125rem", { "lineHeight": "1.75rem", "fontWeight": "400" }],
+            "body-sm": ["0.875rem", { "lineHeight": "1.25rem", "fontWeight": "400" }],
+            "display-lg": ["3rem", { "lineHeight": "3.5rem", "letterSpacing": "-0.03em", "fontWeight": "800" }],
+            "display-lg-mobile": ["2rem", { "lineHeight": "2.5rem", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "label-sm": ["0.6875rem", { "lineHeight": "0.875rem", "letterSpacing": "0.06em", "fontWeight": "600" }],
+            "label-md": ["0.8125rem", { "lineHeight": "1.125rem", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "headline-sm": ["1.125rem", { "lineHeight": "1.625rem", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-40 w-full bg-surface-container-lowest dark:bg-inverse-surface shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center w-full px-6 max-w-7xl mx-auto h-16">
+<div class="flex items-center gap-8">
+<a class="flex items-center gap-2.5" href="#">
+<div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[20px]">directions_transit</span>
+</div>
+<span class="text-headline-md font-headline-md text-primary dark:text-inverse-primary font-extrabold tracking-tight">PARA PO!</span>
+</a>
+<nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-6">
+<a class="text-body-sm font-body-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface px-2 py-1.5 rounded transition-all duration-200 active:scale-95" href="#">Incident Reports</a>
+<a class="text-body-sm font-body-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface px-2 py-1.5 rounded transition-all duration-200 active:scale-95" href="#">TODA Zones</a>
+<a aria-current="page" class="text-body-sm font-body-sm text-primary dark:text-inverse-primary font-bold border-b-2 border-primary dark:border-inverse-primary pb-1 px-2 py-1.5 transition-all duration-200 active:scale-95" href="#">Fare Matrix</a>
+<a class="text-body-sm font-body-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface px-2 py-1.5 rounded transition-all duration-200 active:scale-95" href="#">Analytics</a>
+</nav>
+</div>
+<div class="flex items-center gap-3">
+<div class="hidden lg:flex items-center relative w-72">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px] absolute left-3 pointer-events-none">search</span>
+<input class="w-full h-9 pl-9 pr-3 rounded-lg bg-surface-container-low border border-outline-variant text-body-sm font-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all" placeholder="Search route, TODA code, or barangay..." type="text"/>
+</div>
+<button aria-label="notifications" class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error"></span>
+</button>
+<button aria-label="help" class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[22px]">help</span>
+</button>
+<div class="flex items-center gap-2.5 pl-2 ml-1 border-l border-outline-variant">
+<img class="w-9 h-9 rounded-full object-cover border border-outline-variant" data-alt="A professional studio portrait of a Filipino male government transportation director in his late forties wearing a crisp white barong-style office shirt with a Taguig City civic lapel pin, set against a clean light-mode studio backdrop with soft neutral lighting, conveying institutional trust and civic authority." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvEzVIahTbYW8C2hNbqNKlCKOWx_O2clGpPCBcSmOflbQXnI8PORVNO09Jo5ypof6gyyJs37K1c8v_j6wdJ1Cr-oJAsfIhA8vZYP1DkVEdh_IXCDk2ljxPi-FxftSpB-xEVz_vRUB7WKDaEGhn0RW_LOGtcuopDOK5Zqfx5RTxyQX6hH2ZLuF2sAClA-tXV9jYjULTL1N11JVWVEv9UZXk22tYBM1i6YU8cQ5BqbWA"/>
+<div class="hidden sm:block text-left leading-tight">
+<p class="text-body-sm font-body-sm font-semibold text-on-surface">Dir. M. Santos</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant">TFRB Chief</p>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Shell -->
+<div class="flex flex-1 max-w-7xl w-full mx-auto">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col justify-between h-[calc(100vh-4rem)] sticky top-16 w-64 px-4 py-6 bg-surface-container-lowest dark:bg-inverse-surface border-r border-outline-variant dark:border-outline shadow-sm dark:shadow-none shrink-0">
+<div class="space-y-6">
+<div class="flex items-center gap-3 px-2">
+<img class="w-10 h-10 rounded-lg object-cover border border-outline-variant" data-alt="Official circular civic seal emblem for Taguig City Tricycle Franchising and Regulatory Board featuring a minimalist geometric tricycle silhouette, navy blue and gold civic colors, clean vector-style graphic on a bright white background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuASQR_-YaRKS8M4fBpB5p4r6pZo9TKuK-Y6tEKasaylTzFPOizwTL1xYNMOA4eGvKcN-s3U0fMvtGOJU7AlqG2a4xMTfglJ1MrlbMkcJCUb1PBTR0JW8dujJuaYugEk0onVJro4G_3bD968NEsSzD8_Xy8oy04MZ3jxPyN01Eh7iCILL2NEGXJDr3yYHT-HS39qpBeTKwZNolvip3J37R3PaXrX3d2Al9Y55wKqYlBH"/>
+<div>
+<h2 class="text-headline-sm font-headline-sm text-primary dark:text-inverse-primary leading-tight">PARA PO! Admin</h2>
+<p class="text-label-sm font-label-sm text-on-surface-variant">TFRB &amp; POSO Dispatch</p>
+</div>
+</div>
+<nav aria-label="Sidebar Navigation" class="space-y-1.5">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-body-sm font-body-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">assignment</span>
+<span>Reports Queue</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-body-sm font-body-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">local_taxi</span>
+<span>TODA Registry</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-body-sm font-body-sm text-primary dark:text-inverse-primary font-bold border-l-4 border-primary dark:border-inverse-primary pl-3 bg-surface-container-low transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span>Fare Matrix</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-body-sm font-body-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>System Settings</span>
+</a>
+</nav>
+</div>
+<!-- POSO Hotline Quick Dispatch Card -->
+<div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant border-l-4 border-l-primary-container">
+<div class="flex items-center gap-2 text-primary mb-1">
+<span class="material-symbols-outlined text-[18px]">support_agent</span>
+<span class="text-label-sm font-label-sm uppercase">Quick Dispatch</span>
+</div>
+<p class="text-body-sm font-body-sm font-semibold text-on-surface">POSO Hotline</p>
+<p class="text-headline-sm font-headline-sm text-primary mt-0.5 font-mono">(02) 8555-7676</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-1">24/7 Taguig Traffic &amp; TODA Enforcement</p>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 p-4 md:p-6 lg:p-8 space-y-6 overflow-x-hidden">
+<!-- Page Header -->
+<div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+<div>
+<h1 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg-mobile md:font-headline-lg text-on-surface">Official Fare Matrix &amp; Tariff Ordinance</h1>
+<p class="text-body-md font-body-md text-on-surface-variant mt-1">Manage Taguig City tricycle fare rates, RA 11314 20% student/PWD/senior discounts, and special trip tariffs.</p>
+</div>
+<div class="flex flex-wrap items-center gap-3 shrink-0">
+<button class="inline-flex items-center gap-2 h-11 px-4 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface text-body-sm font-body-sm font-semibold hover:bg-surface-container-low transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+<span>Export Tariff PDF</span>
+</button>
+<button class="inline-flex items-center gap-2 h-11 px-5 rounded-lg bg-primary-container text-on-primary text-body-sm font-body-sm font-semibold hover:bg-primary transition-all duration-200 active:scale-95 shadow-sm" type="button">
+<span>+ Add Route Tariff</span>
+</button>
+</div>
+</div>
+<!-- 4 KPI Summary Cards -->
+<section aria-label="Fare Matrix Key Metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-5 shadow-sm">
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase">ACTIVE ROUTES</p>
+<div class="flex items-baseline justify-between mt-2">
+<span class="text-headline-lg font-headline-lg text-on-surface">142</span>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-primary-fixed text-on-primary-fixed-variant">Across 38 TODAs</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-5 shadow-sm">
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase">BASE REGULAR FARE</p>
+<div class="flex items-baseline justify-between mt-2">
+<span class="text-headline-lg font-headline-lg text-on-surface">₱14.00</span>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-surface-container text-on-surface-variant">First 1.5 km</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-5 shadow-sm">
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase">STUDENT / PWD / SENIOR</p>
+<div class="flex items-baseline justify-between mt-2">
+<span class="text-headline-lg font-headline-lg text-on-surface">20% Off</span>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-secondary-fixed text-on-secondary-fixed-variant">RA 11314 Mandated</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-5 shadow-sm">
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase">TARIFA COMPLIANCE</p>
+<div class="flex items-baseline justify-between mt-2">
+<span class="text-headline-lg font-headline-lg text-primary">92.1%</span>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-surface-container-low text-on-surface-variant">Last audit: Oct 2025</span>
+</div>
+</div>
+</section>
+<!-- Filter Bar -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-4 shadow-sm space-y-3">
+<div class="flex flex-col md:flex-row gap-3">
+<div class="relative flex-1">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="w-full h-11 pl-10 pr-4 rounded-lg bg-surface border border-outline-variant text-body-sm font-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary" id="routeSearchInput" placeholder="Filter by route, TODA, or barangay..." type="text"/>
+</div>
+<div class="w-full md:w-56">
+<select class="w-full h-11 px-3 rounded-lg bg-surface border border-outline-variant text-body-sm font-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary" id="barangayFilter">
+<option value="all">All Barangays</option>
+<option value="western-bicutan">Western Bicutan</option>
+<option value="signal-village">Central Signal Village</option>
+<option value="bagumbayan">Bagumbayan</option>
+<option value="tuktukan">Tuktukan</option>
+<option value="ligid-tipas">Ligid-Tipas</option>
+</select>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-2 pt-1" id="statusFilterPills">
+<button class="status-pill px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-primary-container text-on-primary transition-all" data-status="all" type="button">All Routes (142)</button>
+<button class="status-pill px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-all" data-status="Verified" type="button">Verified (131)</button>
+<button class="status-pill px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-all" data-status="Pending Review" type="button">Pending Review (8)</button>
+<button class="status-pill px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-all" data-status="Flagged" type="button">Flagged (3)</button>
+</div>
+</section>
+<!-- Split Workspace: Data Table + Right-hand Inspection & Edit Panel -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+<!-- Fare Matrix Data Table -->
+<div class="xl:col-span-8 bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="py-3.5 px-4 text-label-sm font-label-sm text-on-surface-variant uppercase">ROUTE &amp; TODA</th>
+<th class="py-3.5 px-3 text-label-sm font-label-sm text-on-surface-variant uppercase">DISTANCE</th>
+<th class="py-3.5 px-3 text-label-sm font-label-sm text-on-surface-variant uppercase">REGULAR FARE</th>
+<th class="py-3.5 px-3 text-label-sm font-label-sm text-on-surface-variant uppercase">STUDENT / PWD (20% OFF)</th>
+<th class="py-3.5 px-3 text-label-sm font-label-sm text-on-surface-variant uppercase">SPECIAL SOLO</th>
+<th class="py-3.5 px-4 text-label-sm font-label-sm text-on-surface-variant uppercase">STATUS</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant text-body-sm font-body-sm" id="fareTableBody">
+<!-- Row 1 (Selected) -->
+<tr class="fare-row cursor-pointer bg-surface-container-low/70 border-l-4 border-l-primary-container transition-colors" data-code="WBNHS-TODA #04" data-discount="12.00" data-distance="2.1 km" data-inspection="Oct 15, 2025" data-ordinance="Taguig Ord. No. 2025-04" data-regular="15.00" data-reports="6 incidents flagged" data-route="WBNHS Gate 1 ⇄ FTI Arca South" data-solo="40.00" data-status="Verified" data-via="Via Lot 1 &amp; Sunshine Mall Bypass Road • 2.1 km">
+<td class="py-3.5 px-4">
+<p class="font-semibold text-on-surface">WBNHS Gate 1 -&gt; FTI Arca South</p>
+<p class="text-label-sm font-label-sm text-primary mt-0.5">WBNHS-TODA #04</p>
+</td>
+<td class="py-3.5 px-3 text-on-surface-variant font-mono">2.1 km</td>
+<td class="py-3.5 px-3 font-semibold text-on-surface font-mono">₱15.00</td>
+<td class="py-3.5 px-3 font-semibold text-primary font-mono">₱12.00</td>
+<td class="py-3.5 px-3 text-on-surface font-mono">₱40.00</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-primary-fixed text-on-primary-fixed-variant">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                      Verified
+                    </span>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="fare-row cursor-pointer hover:bg-surface-container-low/50 transition-colors" data-code="DOST-TODA #12" data-discount="11.00" data-distance="1.8 km" data-inspection="Oct 12, 2025" data-ordinance="Taguig Ord. No. 2025-04" data-regular="14.00" data-reports="2 incidents flagged" data-route="DOST Compound ⇄ SM Bicutan Interchange" data-solo="35.00" data-status="Verified" data-via="Via General Santos Ave &amp; Bicutan Exit • 1.8 km">
+<td class="py-3.5 px-4">
+<p class="font-semibold text-on-surface">DOST Compound -&gt; SM Bicutan Interchange</p>
+<p class="text-label-sm font-label-sm text-primary mt-0.5">DOST-TODA #12</p>
+</td>
+<td class="py-3.5 px-3 text-on-surface-variant font-mono">1.8 km</td>
+<td class="py-3.5 px-3 font-semibold text-on-surface font-mono">₱14.00</td>
+<td class="py-3.5 px-3 font-semibold text-primary font-mono">₱11.00</td>
+<td class="py-3.5 px-3 text-on-surface font-mono">₱35.00</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-primary-fixed text-on-primary-fixed-variant">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                      Verified
+                    </span>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="fare-row cursor-pointer hover:bg-surface-container-low/50 transition-colors" data-code="CSVTODA #08" data-discount="20.00" data-distance="4.6 km" data-inspection="Oct 02, 2025" data-ordinance="Taguig Ord. No. 2025-04" data-regular="25.00" data-reports="4 incidents flagged" data-route="Signal Village ⇄ Market! Market! BGC" data-solo="65.00" data-status="Pending Review" data-via="Via C-5 Service Road &amp; McKinley Pkwy • 4.6 km">
+<td class="py-3.5 px-4">
+<p class="font-semibold text-on-surface">Signal Village -&gt; Market! Market! BGC</p>
+<p class="text-label-sm font-label-sm text-primary mt-0.5">CSVTODA #08</p>
+</td>
+<td class="py-3.5 px-3 text-on-surface-variant font-mono">4.6 km</td>
+<td class="py-3.5 px-3 font-semibold text-on-surface font-mono">₱25.00</td>
+<td class="py-3.5 px-3 font-semibold text-primary font-mono">₱20.00</td>
+<td class="py-3.5 px-3 text-on-surface font-mono">₱65.00</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-secondary-fixed text-on-secondary-fixed-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                      Pending Review
+                    </span>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="fare-row cursor-pointer hover:bg-surface-container-low/50 transition-colors" data-code="BAG-TEN #17" data-discount="11.00" data-distance="1.5 km" data-inspection="Oct 10, 2025" data-ordinance="Taguig Ord. No. 2025-04" data-regular="14.00" data-reports="1 incident flagged" data-route="Bagumbayan Mkt ⇄ Tenement Taguig" data-solo="30.00" data-status="Verified" data-via="Via MLQ Street &amp; East Service Rd • 1.5 km">
+<td class="py-3.5 px-4">
+<p class="font-semibold text-on-surface">Bagumbayan Mkt -&gt; Tenement Taguig</p>
+<p class="text-label-sm font-label-sm text-primary mt-0.5">BAG-TEN #17</p>
+</td>
+<td class="py-3.5 px-3 text-on-surface-variant font-mono">1.5 km</td>
+<td class="py-3.5 px-3 font-semibold text-on-surface font-mono">₱14.00</td>
+<td class="py-3.5 px-3 font-semibold text-primary font-mono">₱11.00</td>
+<td class="py-3.5 px-3 text-on-surface font-mono">₱30.00</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-primary-fixed text-on-primary-fixed-variant">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                      Verified
+                    </span>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="fare-row cursor-pointer hover:bg-surface-container-low/50 transition-colors" data-code="TUK-TODA #03" data-discount="13.00" data-distance="2.4 km" data-inspection="Sep 28, 2025" data-ordinance="Taguig Ord. No. 2025-04" data-regular="16.00" data-reports="11 incidents flagged" data-route="Tuktukan Poblacion ⇄ Vista Mall Taguig" data-solo="45.00" data-status="Flagged" data-via="Via Levi Mariano Ave &amp; Cayetano Blvd • 2.4 km">
+<td class="py-3.5 px-4">
+<p class="font-semibold text-on-surface">Tuktukan Poblacion -&gt; Vista Mall Taguig</p>
+<p class="text-label-sm font-label-sm text-primary mt-0.5">TUK-TODA #03</p>
+</td>
+<td class="py-3.5 px-3 text-on-surface-variant font-mono">2.4 km</td>
+<td class="py-3.5 px-3 font-semibold text-on-surface font-mono">₱16.00</td>
+<td class="py-3.5 px-3 font-semibold text-primary font-mono">₱13.00</td>
+<td class="py-3.5 px-3 text-on-surface font-mono">₱45.00</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-error-container text-on-error-container">
+<span class="material-symbols-outlined text-[14px]">flag</span>
+                      Flagged
+                    </span>
+</td>
+</tr>
+<!-- Row 6 -->
+<tr class="fare-row cursor-pointer hover:bg-surface-container-low/50 transition-colors" data-code="TIP-TODA #09" data-discount="12.00" data-distance="1.9 km" data-inspection="Oct 14, 2025" data-ordinance="Taguig Ord. No. 2025-04" data-regular="15.00" data-reports="0 incidents flagged" data-route="Ligid-Tipas ⇄ Taguig City Hall" data-solo="35.00" data-status="Verified" data-via="Via Dr. A. Santos &amp; Gen. Luna St • 1.9 km">
+<td class="py-3.5 px-4">
+<p class="font-semibold text-on-surface">Ligid-Tipas -&gt; Taguig City Hall</p>
+<p class="text-label-sm font-label-sm text-primary mt-0.5">TIP-TODA #09</p>
+</td>
+<td class="py-3.5 px-3 text-on-surface-variant font-mono">1.9 km</td>
+<td class="py-3.5 px-3 font-semibold text-on-surface font-mono">₱15.00</td>
+<td class="py-3.5 px-3 font-semibold text-primary font-mono">₱12.00</td>
+<td class="py-3.5 px-3 text-on-surface font-mono">₱35.00</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-primary-fixed text-on-primary-fixed-variant">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                      Verified
+                    </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Right-hand Inspection & Edit Panel -->
+<aside class="xl:col-span-4 bg-surface-container-lowest rounded-xl border border-outline-variant p-5 shadow-sm space-y-5">
+<!-- Panel Header -->
+<div>
+<div class="flex items-center justify-between gap-2">
+<span class="px-2.5 py-1 rounded-md bg-surface-container-low border border-outline-variant text-label-sm font-label-sm text-primary" id="panelTodaCode">WBNHS-TODA #04</span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-primary-fixed text-on-primary-fixed-variant" id="panelStatusPill">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                Verified
+              </span>
+</div>
+<h2 class="text-headline-sm font-headline-sm text-on-surface mt-3" id="panelRouteTitle">WBNHS Gate 1 ⇄ FTI Arca South</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-1" id="panelRouteSubtitle">Via Lot 1 &amp; Sunshine Mall Bypass Road • 2.1 km</p>
+</div>
+<!-- Tariff Breakdown Card -->
+<div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant space-y-3.5">
+<h3 class="text-label-sm font-label-sm text-on-surface-variant uppercase">Tariff Breakdown</h3>
+<div>
+<label class="block text-body-sm font-body-sm font-medium text-on-surface mb-1" for="inputRegularRate">Regular Passenger Rate</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant font-mono font-semibold">₱</span>
+<input class="w-full h-11 pl-8 pr-3 rounded-lg bg-surface-container-lowest border border-outline-variant font-mono font-semibold text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary" id="inputRegularRate" step="0.50" type="number" value="15.00"/>
+</div>
+</div>
+<div class="flex items-center justify-between py-2 px-3 rounded-lg bg-surface-container-lowest border border-outline-variant">
+<div>
+<p class="text-body-sm font-body-sm font-medium text-on-surface">Student / PWD / Senior</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant">RA 11314 (Auto-calculated 20% off)</p>
+</div>
+<span class="text-headline-sm font-headline-sm font-mono text-primary" id="panelDiscountRate">₱12.00</span>
+</div>
+<div>
+<label class="block text-body-sm font-body-sm font-medium text-on-surface mb-1" for="inputSoloRate">Special / Solo Trip Rate</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant font-mono font-semibold">₱</span>
+<input class="w-full h-11 pl-8 pr-3 rounded-lg bg-surface-container-lowest border border-outline-variant font-mono font-semibold text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary" id="inputSoloRate" step="1.00" type="number" value="40.00"/>
+</div>
+</div>
+</div>
+<!-- Ordinance & Audit Info -->
+<div class="space-y-2.5 text-body-sm font-body-sm border-t border-outline-variant pt-4">
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant">City Ordinance</span>
+<span class="font-semibold text-on-surface" id="panelOrdinance">Taguig Ord. No. 2025-04</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant">Last Tarifa Inspection</span>
+<span class="font-semibold text-on-surface" id="panelInspection">Oct 15, 2025</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant">Overcharge Reports (30d)</span>
+<span class="font-semibold text-error" id="panelReports">6 incidents flagged</span>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="space-y-2.5 pt-2">
+<button class="w-full h-11 rounded-lg bg-primary-container text-on-primary text-body-sm font-body-sm font-semibold hover:bg-primary transition-all duration-200 active:scale-95 shadow-sm" type="button">
+              Save &amp; Publish Tariff
+            </button>
+<button class="w-full h-11 rounded-lg bg-secondary-container text-on-secondary-fixed text-body-sm font-body-sm font-semibold hover:bg-secondary-fixed-dim transition-all duration-200 active:scale-95" type="button">
+              Push Update to TODA
+            </button>
+<button class="w-full h-11 rounded-lg bg-surface-container-lowest border border-error text-error text-body-sm font-body-sm font-semibold hover:bg-error-container/40 transition-all duration-200 active:scale-95" type="button">
+              Flag for TMO Audit
+            </button>
+</div>
+</aside>
+</div>
+</main>
+</div>
+<script>
+    (function () {
+      const rows = document.querySelectorAll('.fare-row');
+      const panelTodaCode = document.getElementById('panelTodaCode');
+      const panelStatusPill = document.getElementById('panelStatusPill');
+      const panelRouteTitle = document.getElementById('panelRouteTitle');
+      const panelRouteSubtitle = document.getElementById('panelRouteSubtitle');
+      const inputRegularRate = document.getElementById('inputRegularRate');
+      const panelDiscountRate = document.getElementById('panelDiscountRate');
+      const inputSoloRate = document.getElementById('inputSoloRate');
+      const panelOrdinance = document.getElementById('panelOrdinance');
+      const panelInspection = document.getElementById('panelInspection');
+      const panelReports = document.getElementById('panelReports');
+      const searchInput = document.getElementById('routeSearchInput');
+      const statusPills = document.querySelectorAll('.status-pill');
+
+      let activeStatus = 'all';
+
+      function updateStatusBadge(status) {
+        if (status === 'Verified') {
+          panelStatusPill.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-primary-fixed text-on-primary-fixed-variant';
+          panelStatusPill.innerHTML = '<span class="material-symbols-outlined text-[14px]">check_circle</span> Verified';
+        } else if (status === 'Pending Review') {
+          panelStatusPill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-secondary-fixed text-on-secondary-fixed-variant';
+          panelStatusPill.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Pending Review';
+        } else {
+          panelStatusPill.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-error-container text-on-error-container';
+          panelStatusPill.innerHTML = '<span class="material-symbols-outlined text-[14px]">flag</span> Flagged';
+        }
+      }
+
+      rows.forEach((row) => {
+        row.addEventListener('click', () => {
+          rows.forEach((r) => {
+            r.classList.remove('bg-surface-container-low/70', 'border-l-4', 'border-l-primary-container');
+          });
+          row.classList.add('bg-surface-container-low/70', 'border-l-4', 'border-l-primary-container');
+
+          panelTodaCode.textContent = row.dataset.code;
+          panelRouteTitle.textContent = row.dataset.route;
+          panelRouteSubtitle.textContent = row.dataset.via;
+          inputRegularRate.value = row.dataset.regular;
+          panelDiscountRate.textContent = '₱' + row.dataset.discount;
+          inputSoloRate.value = row.dataset.solo;
+          panelOrdinance.textContent = row.dataset.ordinance;
+          panelInspection.textContent = row.dataset.inspection;
+          panelReports.textContent = row.dataset.reports;
+          updateStatusBadge(row.dataset.status);
+        });
+      });
+
+      inputRegularRate.addEventListener('input', () => {
+        const val = parseFloat(inputRegularRate.value);
+        if (!isNaN(val) && val >= 0) {
+          const discounted = Math.round(val * 0.8 * 100) / 100;
+          panelDiscountRate.textContent = '₱' + discounted.toFixed(2);
+        }
+      });
+
+      function filterRows() {
+        const query = searchInput.value.toLowerCase().trim();
+        rows.forEach((row) => {
+          const text = row.textContent.toLowerCase();
+          const statusMatch = activeStatus === 'all' || row.dataset.status === activeStatus;
+          const queryMatch = !query || text.includes(query);
+          row.style.display = statusMatch && queryMatch ? '' : 'none';
+        });
+      }
+
+      searchInput.addEventListener('input', filterRows);
+
+      statusPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          statusPills.forEach((p) => {
+            p.classList.remove('bg-primary-container', 'text-on-primary');
+            p.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+          });
+          pill.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+          pill.classList.add('bg-primary-container', 'text-on-primary');
+          activeStatus = pill.dataset.status;
+          filterRows();
+        });
+      });
+    })();
+  </script>
+</body></html>
+
+<!-- Admin Dashboard - PARA PO! System Settings -->
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PARA PO! Admin — System Settings &amp; Dispatch Configuration</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline-variant": "#c4c6d3",
+            "surface-container-highest": "#d6e3fb",
+            "tertiary-fixed-dim": "#ffb4a8",
+            "on-primary-fixed": "#001945",
+            "surface-variant": "#d6e3fb",
+            "on-secondary-fixed": "#291800",
+            "on-primary-fixed-variant": "#1a438e",
+            "inverse-primary": "#b0c6ff",
+            "secondary": "#835500",
+            "tertiary": "#5a0000",
+            "on-tertiary-fixed-variant": "#930002",
+            "on-tertiary-fixed": "#410000",
+            "surface-container-high": "#dce9ff",
+            "error-container": "#ffdad6",
+            "surface-tint": "#385ca7",
+            "tertiary-fixed": "#ffdad5",
+            "background": "#f8f9ff",
+            "secondary-container": "#feae2c",
+            "secondary-fixed-dim": "#ffb955",
+            "outline": "#747782",
+            "on-surface-variant": "#434651",
+            "secondary-fixed": "#ffddb4",
+            "on-tertiary-container": "#ff8877",
+            "inverse-surface": "#243143",
+            "primary-container": "#0d3b85",
+            "surface-bright": "#f8f9ff",
+            "error": "#ba1a1a",
+            "on-primary-container": "#86a8f9",
+            "on-error-container": "#93000a",
+            "surface": "#f8f9ff",
+            "on-secondary-container": "#6b4500",
+            "on-surface": "#0f1c2d",
+            "on-error": "#ffffff",
+            "primary-fixed-dim": "#b0c6ff",
+            "surface-dim": "#cddbf2",
+            "on-background": "#0f1c2d",
+            "on-secondary-fixed-variant": "#633f00",
+            "tertiary-container": "#840001",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "on-primary": "#ffffff",
+            "primary": "#00265f",
+            "surface-container-low": "#eff4ff",
+            "inverse-on-surface": "#eaf1ff",
+            "surface-container": "#e6eeff",
+            "primary-fixed": "#d9e2ff",
+            "on-secondary": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin": "1rem",
+            "space-lg": "1.5rem",
+            "margin-desktop": "3rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "margin-tablet": "2rem",
+            "gutter": "1.25rem",
+            "space-xl": "2.5rem",
+            "gutter-desktop": "2rem"
+          },
+          "fontFamily": {
+            "body-md": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "label-sm": ["JetBrains Mono"],
+            "label-md": ["JetBrains Mono"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "display-lg-mobile": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "body-md": ["1rem", { "lineHeight": "1.5rem", "fontWeight": "400" }],
+            "headline-lg-mobile": ["1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "display-lg": ["3rem", { "lineHeight": "3.5rem", "letterSpacing": "-0.03em", "fontWeight": "800" }],
+            "headline-lg": ["2rem", { "lineHeight": "2.5rem", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["1.125rem", { "lineHeight": "1.75rem", "fontWeight": "400" }],
+            "headline-md": ["1.375rem", { "lineHeight": "1.875rem", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-sm": ["0.875rem", { "lineHeight": "1.25rem", "fontWeight": "400" }],
+            "label-sm": ["0.6875rem", { "lineHeight": "0.875rem", "letterSpacing": "0.06em", "fontWeight": "600" }],
+            "label-md": ["0.8125rem", { "lineHeight": "1.125rem", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "headline-sm": ["1.125rem", { "lineHeight": "1.625rem", "fontWeight": "600" }],
+            "display-lg-mobile": ["2rem", { "lineHeight": "2.5rem", "letterSpacing": "-0.02em", "fontWeight": "800" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest dark:bg-inverse-surface shadow-sm dark:shadow-none sticky top-0 z-30 h-16 flex items-center">
+<div class="flex justify-between items-center w-full px-6 max-w-7xl mx-auto">
+<!-- Left: Brand + Nav Links -->
+<div class="flex items-center gap-8">
+<a class="flex items-center gap-2.5 group" href="#">
+<div class="w-9 h-9 rounded-lg bg-primary-container text-on-primary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-on-primary" style="font-variation-settings: 'FILL' 1;">local_taxi</span>
+</div>
+<span class="text-headline-md font-headline-md text-primary dark:text-inverse-primary font-extrabold tracking-tight">PARA PO!</span>
+</a>
+<nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1">
+<a class="px-3 py-2 rounded-lg text-body-sm font-body-sm font-medium text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-95" href="#">Incident Reports</a>
+<a class="px-3 py-2 rounded-lg text-body-sm font-body-sm font-medium text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-95" href="#">TODA Zones</a>
+<a class="px-3 py-2 rounded-lg text-body-sm font-body-sm font-medium text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-95" href="#">Fare Matrix</a>
+<a class="px-3 py-2 rounded-lg text-body-sm font-body-sm font-medium text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-95" href="#">Analytics</a>
+</nav>
+</div>
+<!-- Right: Search Bar, Actions, Profile -->
+<div class="flex items-center gap-3">
+<div class="relative hidden lg:block w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="w-full h-10 pl-10 pr-4 rounded-lg bg-surface-container-low border border-outline-variant text-body-sm font-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all" placeholder="Search settings, ordinances..." type="text"/>
+</div>
+<button aria-label="notifications" class="relative w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-error"></span>
+</button>
+<button aria-label="help" class="w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="h-6 w-px bg-outline-variant mx-1"></div>
+<div class="flex items-center gap-2.5 pl-1">
+<img alt="TFRB Admin Profile Avatar" class="w-9 h-9 rounded-full object-cover border border-outline-variant" data-alt="Professional studio portrait of a Filipino government transportation director in a crisp navy barong tagalog, warm confident expression, neutral off-white office background, modern civic-tech light mode aesthetic with clean natural lighting and sharp focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-gMEnI4w5KmOzdzeKwsAxkIHBa1U8Ogot4LSwnuU5mUnipT6E-ZZeEZq5vB2sj-a0nRgHmR1ZfZdTjQrIYiYJgfMYMR-5b3mD-NCrgW30qP_EwK8VfXoA8A4XRsCVkU5UZr0YJF08pwFthUZS-8yojqhLRAHD6ga9IBHM7BRW2qRpJMl1f4hOV6PPHG3P6PSSFvw-boimCEOrw58OfjC_mblf76OlMfqT-bfxiNYv"/>
+<div class="hidden xl:flex flex-col leading-tight">
+<span class="text-body-sm font-body-sm font-semibold text-on-surface">Dir. M. Santos</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">TFRB Chief</span>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Workspace Shell -->
+<div class="flex-1 flex max-w-7xl w-full mx-auto">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col justify-between h-[calc(100vh-4rem)] sticky top-16 w-64 shrink-0 bg-surface-container-lowest dark:bg-inverse-surface border-r border-outline-variant dark:border-outline shadow-sm dark:shadow-none px-4 py-6">
+<div class="flex flex-col gap-6">
+<!-- Sidebar Header -->
+<div class="flex items-center gap-3 px-2">
+<img alt="Taguig City TFRB Seal" class="w-10 h-10 rounded-full object-cover border border-outline-variant shrink-0" data-alt="Official circular civic seal emblem of Taguig City Tricycle Franchising and Regulatory Board in deep navy blue, tricycle gold, and white, crisp vector-style metallic badge on a clean light background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVE0V7GnYhmj6_JW6AGusbbnfUs3VUSX8o6rvpgld95Gar6zg6E4q-3nA4cmAcxP60FjaxFxVmr0k_wjy2u_rxytxZg-jVsrtGTCxhVE9Oj-Q5vGPUY1LCu1KQ4bwS5iP8thDEod5-7vbre80p7-V9p0LpzfEc7Fa-smLYkdcQBOpVxcelJnmMlNGFsrIUYMoqJczqv5xgSNoNFr40oLgypXC-Xc7FPiIxjuAFpVH6"/>
+<div class="flex flex-col">
+<span class="text-headline-sm font-headline-sm text-primary dark:text-inverse-primary leading-tight">PARA PO! Admin</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">TFRB &amp; POSO Dispatch</span>
+</div>
+</div>
+<!-- Sidebar Navigation Tabs -->
+<nav aria-label="Admin Sidebar" class="flex flex-col gap-1.5">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-body-sm font-body-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">assignment</span>
+<span>Reports Queue</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-body-sm font-body-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">local_taxi</span>
+<span>TODA Registry</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-body-sm font-body-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+<span>Fare Matrix</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 py-2.5 rounded-r-lg text-body-sm font-body-sm text-primary dark:text-inverse-primary font-bold border-l-4 border-primary dark:border-inverse-primary pl-3 bg-surface-container-low transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span>System Settings</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Quick Dispatch Card -->
+<div class="rounded-xl bg-surface-container-low border border-outline-variant p-4 flex flex-col gap-2.5">
+<div class="flex items-center justify-between">
+<span class="text-label-sm font-label-sm text-primary uppercase">POSO Hotline</span>
+<span class="inline-flex items-center gap-1 text-label-sm font-label-sm text-primary bg-primary-fixed px-2 py-0.5 rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+            24/7
+          </span>
+</div>
+<p class="text-headline-sm font-headline-sm text-on-surface font-bold tracking-tight">(02) 8555-7676</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Direct emergency dispatch &amp; TODA marshal coordination.</p>
+<button class="mt-1 w-full h-9 rounded-lg bg-secondary-container text-on-secondary-fixed font-body-sm text-body-sm font-semibold flex items-center justify-center gap-1.5 hover:bg-secondary-fixed-dim transition-all active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px]">call</span>
+<span>Quick Dispatch</span>
+</button>
+</div>
+</aside>
+<!-- Main Content + Right Audit Panel -->
+<main class="flex-1 p-6 lg:p-8 flex flex-col gap-6 min-w-0">
+<!-- Page Header -->
+<div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-2">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2 text-label-sm font-label-sm text-primary uppercase">
+<span>TFRB &amp; POSO Administration</span>
+<span>/</span>
+<span>Configuration</span>
+</div>
+<h1 class="text-headline-lg font-headline-lg text-on-surface">System Settings &amp; Dispatch Configuration</h1>
+<p class="text-body-md font-body-md text-on-surface-variant max-w-2xl">Manage TFRB SLA thresholds, automated TODA summons rules, hotline routing, and admin user permissions.</p>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<button class="h-11 px-4 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface font-body-sm text-body-sm font-semibold hover:bg-surface-container-low transition-all active:scale-95" id="resetBtn" type="button">
+            Reset Defaults
+          </button>
+<button class="h-11 px-5 rounded-lg bg-primary-container text-on-primary font-body-sm text-body-sm font-semibold flex items-center gap-2 shadow-sm hover:bg-primary transition-all active:scale-95" id="saveBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">save</span>
+<span>Save All Changes</span>
+</button>
+</div>
+</div>
+<!-- 2-Column Content Grid: Settings Sections (Left) + System Health & Audit (Right) -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+<!-- Settings Sections Column (8 cols) -->
+<div class="xl:col-span-8 flex flex-col gap-6">
+<!-- Section 1: General & Dispatch SLA -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-6 flex flex-col gap-5">
+<div class="flex items-center justify-between border-b border-outline-variant/60 pb-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed text-primary flex items-center justify-center">
+<span class="material-symbols-outlined">schedule</span>
+</div>
+<div>
+<h2 class="text-headline-sm font-headline-sm text-on-surface">General &amp; Dispatch SLA</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Response timelines, escalation triggers, and POSO hotline routing.</p>
+</div>
+</div>
+<span class="text-label-sm font-label-sm bg-surface-container text-primary px-2.5 py-1 rounded-full">SLA ACTIVE</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="flex flex-col gap-1.5">
+<label class="text-body-sm font-body-sm font-semibold text-on-surface" for="standardSla">Standard Response SLA</label>
+<div class="relative">
+<input class="w-full h-12 px-4 rounded-lg border border-outline-variant bg-surface-container-lowest text-body-md font-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary" id="standardSla" type="text" value="72 Hours"/>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-body-sm font-body-sm font-semibold text-on-surface" for="escalationThreshold">Escalation Threshold to TMO</label>
+<div class="relative">
+<input class="w-full h-12 px-4 rounded-lg border border-outline-variant bg-surface-container-lowest text-body-md font-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary" id="escalationThreshold" type="text" value="48 Hours Unresolved"/>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-body-sm font-body-sm font-semibold text-on-surface" for="posoHotline">POSO Emergency Hotline</label>
+<input class="w-full h-12 px-4 rounded-lg border border-outline-variant bg-surface-container-lowest font-label-md text-label-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary" id="posoHotline" type="text" value="(02) 8555-7676"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<span class="text-body-sm font-body-sm font-semibold text-on-surface">SMS Gateway Status</span>
+<div class="h-12 px-4 rounded-lg border border-outline-variant bg-surface-container-low flex items-center justify-between">
+<span class="text-body-sm font-body-sm font-medium text-on-surface">Connected (Taguig-Alert)</span>
+<span class="inline-flex items-center gap-1.5 text-label-sm font-label-sm text-primary bg-primary-fixed px-2.5 py-0.5 rounded-full">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+                    ONLINE
+                  </span>
+</div>
+</div>
+</div>
+<!-- Toggles -->
+<div class="flex flex-col divide-y divide-outline-variant/50 pt-1">
+<div class="py-3 flex items-center justify-between gap-4">
+<div>
+<p class="text-body-md font-body-md font-medium text-on-surface">Auto-Acknowledge Commuter Reports</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Immediately send case tracking ID via SMS/email upon submission.</p>
+</div>
+<button aria-checked="true" class="toggle-switch relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary-container transition-colors duration-200 focus:outline-none" role="switch" type="button">
+<span class="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-on-primary shadow transition duration-200"></span>
+</button>
+</div>
+<div class="py-3 flex items-center justify-between gap-4">
+<div>
+<p class="text-body-md font-body-md font-medium text-on-surface">Anonymous Reporting Allowed</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Permit commuters to file incident reports without mandatory phone verification.</p>
+</div>
+<button aria-checked="true" class="toggle-switch relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary-container transition-colors duration-200 focus:outline-none" role="switch" type="button">
+<span class="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-on-primary shadow transition duration-200"></span>
+</button>
+</div>
+</div>
+</section>
+<!-- Section 2: Fare & Ordinance Rules -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-6 flex flex-col gap-5">
+<div class="flex items-center justify-between border-b border-outline-variant/60 pb-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-secondary-fixed text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined">gavel</span>
+</div>
+<div>
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Fare &amp; Ordinance Rules</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant">City ordinance enforcement, statutory discounts, and overcharge flags.</p>
+</div>
+</div>
+<span class="text-label-sm font-label-sm bg-secondary-fixed text-on-secondary-fixed px-2.5 py-1 rounded-full">ORD. 2025-04</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="flex flex-col gap-1.5">
+<label class="text-body-sm font-body-sm font-semibold text-on-surface" for="activeOrdinance">Active City Ordinance</label>
+<input class="w-full h-12 px-4 rounded-lg border border-outline-variant bg-surface-container-lowest text-body-md font-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary" id="activeOrdinance" type="text" value="Taguig Ord. No. 2025-04"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-body-sm font-body-sm font-semibold text-on-surface" for="overchargeThreshold">Auto-flag Overcharge Threshold</label>
+<input class="w-full h-12 px-4 rounded-lg border border-outline-variant bg-surface-container-lowest text-body-md font-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary" id="overchargeThreshold" type="text" value="&gt; ₱5.00 above matrix rate"/>
+</div>
+</div>
+<div class="rounded-lg bg-surface-container-low border-l-4 border-primary p-4 flex items-center justify-between gap-4">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary mt-0.5">lock</span>
+<div>
+<p class="text-body-md font-body-md font-semibold text-on-surface">Mandatory Student / PWD / Senior Discount: 20% (RA 11314)</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Locked &amp; enforced by national statute across all Taguig TODA zones.</p>
+</div>
+</div>
+<button aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 cursor-not-allowed rounded-full border-2 border-transparent bg-primary-container opacity-90" disabled="" role="switch" type="button">
+<span class="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-on-primary shadow"></span>
+</button>
+</div>
+</section>
+<!-- Section 3: Notification & Summons Templates -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-6 flex flex-col gap-5">
+<div class="flex items-center justify-between border-b border-outline-variant/60 pb-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed text-primary flex items-center justify-center">
+<span class="material-symbols-outlined">mark_email_read</span>
+</div>
+<div>
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Notification &amp; Summons Templates</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Automated notices to TODA presidents, commuters, and TFRB leadership.</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col divide-y divide-outline-variant/50">
+<div class="py-3 flex items-center justify-between gap-4">
+<div>
+<p class="text-body-md font-body-md font-medium text-on-surface">Automated TODA Summons Notice</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Dispatch official digital summons to TODA marshal desk upon verified violation.</p>
+</div>
+<button aria-checked="true" class="toggle-switch relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary-container transition-colors duration-200 focus:outline-none" role="switch" type="button">
+<span class="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-on-primary shadow transition duration-200"></span>
+</button>
+</div>
+<div class="py-3 flex items-center justify-between gap-4">
+<div>
+<p class="text-body-md font-body-md font-medium text-on-surface">Commuter SMS Status Updates</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Notify complainants when case status moves to In Action or Resolved.</p>
+</div>
+<button aria-checked="true" class="toggle-switch relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary-container transition-colors duration-200 focus:outline-none" role="switch" type="button">
+<span class="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-on-primary shadow transition duration-200"></span>
+</button>
+</div>
+<div class="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div>
+<p class="text-body-md font-body-md font-medium text-on-surface">Email Digest for TFRB Chief</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Consolidated daily summary of unresolved cases and TODA compliance.</p>
+</div>
+<select class="h-10 px-3 rounded-lg border border-outline-variant bg-surface-container-lowest text-body-sm font-body-sm font-medium text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary">
+<option selected="">Daily at 8:00 AM</option>
+<option>Daily at 5:00 PM</option>
+<option>Weekly (Mondays)</option>
+</select>
+</div>
+</div>
+</section>
+<!-- Section 4: Admin & Dispatcher Roles -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-6 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Admin &amp; Dispatcher Roles</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Authorized TFRB, TMO, and POSO personnel with dashboard access.</p>
+</div>
+<button class="h-9 px-3.5 rounded-lg bg-surface-container-low border border-outline-variant text-primary font-body-sm text-body-sm font-semibold hover:bg-surface-container transition-all active:scale-95 flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[18px]">person_add</span>
+<span>Add Role</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant text-label-sm font-label-sm text-on-surface-variant uppercase">
+<th class="py-3 pr-4">Name &amp; Role</th>
+<th class="py-3 px-4">Department</th>
+<th class="py-3 px-4">Access Level</th>
+<th class="py-3 px-4">Status</th>
+<th class="py-3 pl-4 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/50 text-body-sm font-body-sm">
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3 pr-4">
+<p class="font-semibold text-on-surface">Dir. M. Santos</p>
+<p class="text-on-surface-variant">TFRB Chief</p>
+</td>
+<td class="py-3 px-4 text-on-surface">TFRB Executive</td>
+<td class="py-3 px-4"><span class="font-label-sm text-label-sm bg-primary-fixed text-primary px-2 py-0.5 rounded-full">Super Admin</span></td>
+<td class="py-3 px-4"><span class="inline-flex items-center gap-1 text-primary font-medium"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span>Active</span></td>
+<td class="py-3 pl-4 text-right">
+<button class="text-primary hover:underline font-medium" type="button">Edit</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3 pr-4">
+<p class="font-semibold text-on-surface">Engr. R. Pascual</p>
+<p class="text-on-surface-variant">TMO Operations</p>
+</td>
+<td class="py-3 px-4 text-on-surface">Traffic Mgmt.</td>
+<td class="py-3 px-4"><span class="font-label-sm text-label-sm bg-secondary-fixed text-on-secondary-fixed px-2 py-0.5 rounded-full">Moderator</span></td>
+<td class="py-3 px-4"><span class="inline-flex items-center gap-1 text-primary font-medium"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span>Active</span></td>
+<td class="py-3 pl-4 text-right">
+<button class="text-primary hover:underline font-medium" type="button">Edit</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3 pr-4">
+<p class="font-semibold text-on-surface">J. Mendoza</p>
+<p class="text-on-surface-variant">POSO Night Dispatch</p>
+</td>
+<td class="py-3 px-4 text-on-surface">POSO Command</td>
+<td class="py-3 px-4"><span class="font-label-sm text-label-sm bg-surface-container text-on-surface px-2 py-0.5 rounded-full">Dispatcher</span></td>
+<td class="py-3 px-4"><span class="inline-flex items-center gap-1 text-primary font-medium"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span>Active</span></td>
+<td class="py-3 pl-4 text-right">
+<button class="text-primary hover:underline font-medium" type="button">Edit</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3 pr-4">
+<p class="font-semibold text-on-surface">WBNHS Capstone Support</p>
+<p class="text-on-surface-variant">System Audit</p>
+</td>
+<td class="py-3 px-4 text-on-surface">External QA</td>
+<td class="py-3 px-4"><span class="font-label-sm text-label-sm bg-surface-container-low border border-outline-variant text-on-surface-variant px-2 py-0.5 rounded-full">Read-Only Audit</span></td>
+<td class="py-3 px-4"><span class="inline-flex items-center gap-1 text-primary font-medium"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span>Active</span></td>
+<td class="py-3 pl-4 text-right">
+<button class="text-primary hover:underline font-medium" type="button">View</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+<!-- Right-hand Summary / Audit Log Panel (4 cols) -->
+<aside class="xl:col-span-4 flex flex-col gap-6 sticky top-24">
+<!-- System Health & Audit Card -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-6 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h2 class="text-headline-sm font-headline-sm text-on-surface">System Health &amp; Audit</h2>
+<span class="material-symbols-outlined text-primary">verified_user</span>
+</div>
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low">
+<span class="text-body-sm font-body-sm text-on-surface-variant">API Status</span>
+<span class="inline-flex items-center gap-1.5 text-label-sm font-label-sm text-primary bg-primary-fixed px-2.5 py-0.5 rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+                  Operational
+                </span>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low">
+<span class="text-body-sm font-body-sm text-on-surface-variant">Last Backup</span>
+<span class="text-body-sm font-body-sm font-semibold text-on-surface">Today, 04:00 AM</span>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low">
+<span class="text-body-sm font-body-sm text-on-surface-variant">Active Dispatchers</span>
+<span class="text-body-sm font-body-sm font-semibold text-primary">4 online</span>
+</div>
+</div>
+</div>
+<!-- Recent Configuration Changes -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-6 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Recent Configuration Changes</h2>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">history</span>
+</div>
+<ul class="flex flex-col gap-4">
+<li class="flex gap-3 items-start">
+<div class="w-2 h-2 rounded-full bg-primary mt-2 shrink-0"></div>
+<div class="flex flex-col gap-0.5">
+<p class="text-body-sm font-body-sm font-medium text-on-surface">Updated RA 11314 discount enforcement</p>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Today, 09:14 AM • Dir. M. Santos</span>
+</div>
+</li>
+<li class="flex gap-3 items-start">
+<div class="w-2 h-2 rounded-full bg-secondary-container mt-2 shrink-0"></div>
+<div class="flex flex-col gap-0.5">
+<p class="text-body-sm font-body-sm font-medium text-on-surface">Added POSO Night Dispatch role</p>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Yesterday, 06:42 PM • Engr. R. Pascual</span>
+</div>
+</li>
+<li class="flex gap-3 items-start">
+<div class="w-2 h-2 rounded-full bg-outline mt-2 shrink-0"></div>
+<div class="flex flex-col gap-0.5">
+<p class="text-body-sm font-body-sm font-medium text-on-surface">Synced Taguig Ord. No. 2025-04</p>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Mar 28, 11:05 AM • System Auto-Sync</span>
+</div>
+</li>
+</ul>
+</div>
+</aside>
+</div>
+</main>
+</div>
+<!-- Toast Notification -->
+<div class="fixed bottom-6 right-6 z-50 hidden items-center gap-3 bg-inverse-surface text-inverse-on-surface px-4 py-3 rounded-xl shadow-lg" id="toast">
+<span class="material-symbols-outlined text-secondary-container">check_circle</span>
+<span class="text-body-sm font-body-sm font-medium" id="toastMessage">Configuration saved successfully.</span>
+</div>
+<script>
+    // Interactive Toggle Switches
+    document.querySelectorAll('.toggle-switch').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const isChecked = btn.getAttribute('aria-checked') === 'true';
+        btn.setAttribute('aria-checked', String(!isChecked));
+        const knob = btn.querySelector('span');
+        if (!isChecked) {
+          btn.classList.remove('bg-outline-variant');
+          btn.classList.add('bg-primary-container');
+          knob.classList.remove('translate-x-0');
+          knob.classList.add('translate-x-5');
+        } else {
+          btn.classList.remove('bg-primary-container');
+          btn.classList.add('bg-outline-variant');
+          knob.classList.remove('translate-x-5');
+          knob.classList.add('translate-x-0');
+        }
+      });
+    });
+
+    // Toast Helper
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMessage');
+      toastMsg.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3000);
+    }
+
+    document.getElementById('saveBtn').addEventListener('click', () => {
+      showToast('All TFRB & POSO dispatch settings saved.');
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      showToast('Settings restored to Taguig Ord. No. 2025-04 defaults.');
+    });
+  </script>
+</body></html>
+
+<!-- Admin Dashboard - PARA PO! Analytics -->
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PARA PO! Admin — Transit &amp; Enforcement Analytics</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed": "#ffddb4",
+            "secondary-fixed-dim": "#ffb955",
+            "secondary-container": "#feae2c",
+            "on-primary": "#ffffff",
+            "on-tertiary-fixed-variant": "#930002",
+            "inverse-on-surface": "#eaf1ff",
+            "surface-container-high": "#dce9ff",
+            "on-primary-fixed-variant": "#1a438e",
+            "on-primary-container": "#86a8f9",
+            "on-secondary-fixed": "#291800",
+            "tertiary": "#5a0000",
+            "surface-container-highest": "#d6e3fb",
+            "background": "#f8f9ff",
+            "primary-fixed-dim": "#b0c6ff",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-fixed": "#410000",
+            "on-surface": "#0f1c2d",
+            "on-secondary-container": "#6b4500",
+            "secondary": "#835500",
+            "primary-container": "#0d3b85",
+            "surface": "#f8f9ff",
+            "surface-container-low": "#eff4ff",
+            "on-tertiary-container": "#ff8877",
+            "surface-variant": "#d6e3fb",
+            "on-error-container": "#93000a",
+            "inverse-primary": "#b0c6ff",
+            "on-secondary": "#ffffff",
+            "error": "#ba1a1a",
+            "outline-variant": "#c4c6d3",
+            "error-container": "#ffdad6",
+            "inverse-surface": "#243143",
+            "on-error": "#ffffff",
+            "surface-bright": "#f8f9ff",
+            "on-surface-variant": "#434651",
+            "surface-dim": "#cddbf2",
+            "surface-container-lowest": "#ffffff",
+            "outline": "#747782",
+            "primary": "#00265f",
+            "tertiary-fixed-dim": "#ffb4a8",
+            "surface-tint": "#385ca7",
+            "primary-fixed": "#d9e2ff",
+            "surface-container": "#e6eeff",
+            "on-primary-fixed": "#001945",
+            "tertiary-container": "#840001",
+            "on-secondary-fixed-variant": "#633f00",
+            "on-background": "#0f1c2d",
+            "tertiary-fixed": "#ffdad5"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "margin-desktop": "3rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2.5rem",
+            "margin": "1rem",
+            "gutter-desktop": "2rem",
+            "gutter": "1.25rem",
+            "margin-tablet": "2rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "label-md": ["JetBrains Mono"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-sm": ["JetBrains Mono"],
+            "headline-sm": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-md": ["1.375rem", { "lineHeight": "1.875rem", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-sm": ["0.875rem", { "lineHeight": "1.25rem", "fontWeight": "400" }],
+            "display-lg": ["3rem", { "lineHeight": "3.5rem", "letterSpacing": "-0.03em", "fontWeight": "800" }],
+            "body-lg": ["1.125rem", { "lineHeight": "1.75rem", "fontWeight": "400" }],
+            "body-md": ["1rem", { "lineHeight": "1.5rem", "fontWeight": "400" }],
+            "label-md": ["0.8125rem", { "lineHeight": "1.125rem", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "display-lg-mobile": ["2rem", { "lineHeight": "2.5rem", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "headline-lg": ["2rem", { "lineHeight": "2.5rem", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-sm": ["0.6875rem", { "lineHeight": "0.875rem", "letterSpacing": "0.06em", "fontWeight": "600" }],
+            "headline-sm": ["1.125rem", { "lineHeight": "1.625rem", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest dark:bg-inverse-surface shadow-sm dark:shadow-none sticky top-0 z-30 h-16 flex items-center">
+<div class="flex justify-between items-center w-full px-6 max-w-7xl mx-auto gap-4">
+<!-- Left: Brand + Nav Links -->
+<div class="flex items-center gap-8">
+<a class="flex items-center gap-2.5 shrink-0" href="#">
+<div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary shadow-sm">
+<span class="material-symbols-outlined text-[20px]">directions_bus</span>
+</div>
+<span class="text-headline-md font-headline-md font-extrabold tracking-tight text-primary dark:text-inverse-primary">PARA PO!</span>
+</a>
+<nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-6">
+<a class="text-body-sm font-body-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface px-2 py-1 rounded transition-all duration-200 active:scale-95" href="#">Incident Reports</a>
+<a class="text-body-sm font-body-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface px-2 py-1 rounded transition-all duration-200 active:scale-95" href="#">TODA Zones</a>
+<a class="text-body-sm font-body-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface px-2 py-1 rounded transition-all duration-200 active:scale-95" href="#">Fare Matrix</a>
+<a class="text-body-sm font-body-sm text-primary dark:text-inverse-primary font-bold border-b-2 border-primary dark:border-inverse-primary pb-1 transition-all duration-200 active:scale-95" href="#">Analytics</a>
+</nav>
+</div>
+<!-- Right: Search + Trailing Actions + Profile -->
+<div class="flex items-center gap-3">
+<div class="hidden lg:flex items-center relative w-64">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px] absolute left-3 pointer-events-none">search</span>
+<input class="w-full h-9 pl-9 pr-3 rounded-lg bg-surface-container-low border border-outline-variant text-body-sm font-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all" placeholder="Search metrics, TODAs, routes..." type="text"/>
+</div>
+<button aria-label="notifications" class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error"></span>
+</button>
+<button aria-label="help" class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[22px]">help</span>
+</button>
+<div class="h-6 w-px bg-outline-variant mx-1 hidden sm:block"></div>
+<div class="flex items-center gap-2.5 pl-1">
+<img class="w-9 h-9 rounded-full object-cover border border-outline-variant shrink-0" data-alt="Official portrait of Director M. Santos, Taguig City TFRB Chief, wearing a crisp civic navy barong-inspired uniform inside a bright modern municipal office with soft daylight, clean light-mode civic-tech aesthetic, high clarity and institutional authority." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAc25m7IkncoanB7Eyy0dUiJd6_TwGwIVM5SGXo1_qTHcMqiAiBFGZFq1JECk0KX-0IkI7_7UhF0RiOMzdAY0xemJFrhsdGClkqr1-6bvYqcoyaQ9Zs5VBrx_n3w55xiM6zJW2bY_PCjNhdnswur1GkwBPR7Ny1vkUWS23Pypbr1UZLe5U6XvsN2P3f-sSPLrzhi9j193lU4wd-UuQBzpKs0bYLDrwTYUHzHCEInzNw"/>
+<div class="hidden sm:flex flex-col leading-tight">
+<span class="text-body-sm font-body-sm font-semibold text-on-surface">Dir. M. Santos</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">TFRB Chief</span>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Shell: SideNavBar + Content -->
+<div class="flex flex-1 max-w-7xl w-full mx-auto">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col justify-between h-[calc(100vh-4rem)] sticky top-16 w-64 px-4 py-6 bg-surface-container-lowest dark:bg-inverse-surface border-r border-outline-variant dark:border-outline shadow-sm dark:shadow-none shrink-0">
+<div class="space-y-6">
+<!-- Admin Identity Header -->
+<div class="flex items-center gap-3 px-2">
+<img class="w-10 h-10 rounded-xl object-cover border border-outline-variant shrink-0" data-alt="Official Taguig City Tricycle Franchising and Regulatory Board civic seal emblem in deep civic navy blue, tricycle gold, and crisp white on a clean light-mode municipal badge." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB35xRj-5G6s8300ASYidB-2B2faj5seDjWIGqEZ8w1sJ5BG0z1LPfzPUSlFIUmNicebbih0RbXRSeDsiSMn1dlqLSDUUWoul6_1TcUf_EFK9Ub1NcPDp4ARSTos4hUMr5FVoaUoV-pCbihkpEXZ7FfBiRY2jezpi1YhyNX4i-Ba7XBjQ0IQZcm3hYJf1fbOXIgMxiw60nG9DFmYgJcfpI2ldNxokKtT0UI9iM1060Z"/>
+<div class="min-w-0">
+<div class="text-headline-sm font-headline-sm text-primary dark:text-inverse-primary truncate">PARA PO! Admin</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant truncate">TFRB &amp; POSO Dispatch</div>
+</div>
+</div>
+<!-- 4 Navigation Items -->
+<nav aria-label="Sidebar Navigation" class="space-y-1.5">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-body-sm font-body-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">assignment</span>
+<span>Reports Queue</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-body-sm font-body-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">local_taxi</span>
+<span>TODA Registry</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-body-sm font-body-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+<span>Fare Matrix</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-body-sm font-body-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>System Settings</span>
+</a>
+</nav>
+</div>
+<!-- Quick Dispatch Card -->
+<div class="rounded-xl bg-surface-container-low border border-outline-variant border-l-4 border-l-primary-container p-4 space-y-2">
+<div class="flex items-center gap-2 text-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[18px]">support_agent</span>
+<span>QUICK DISPATCH</span>
+</div>
+<div class="text-body-sm font-body-sm font-semibold text-on-surface">POSO Hotline</div>
+<div class="text-label-md font-label-md text-primary-container font-bold">(02) 8555-7676</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant leading-snug">24/7 Taguig City traffic &amp; TODA enforcement desk.</p>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 p-space-md md:p-space-lg space-y-space-lg min-w-0">
+<!-- 1. Page Header -->
+<section class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+<div class="space-y-1.5 max-w-2xl">
+<div class="text-label-sm font-label-sm text-primary-container tracking-wider">TFRB &amp; POSO ADMINISTRATION / ANALYTICS</div>
+<h1 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg text-on-surface">Transit &amp; Enforcement Analytics</h1>
+<p class="text-body-md font-body-md text-on-surface-variant">Monitor commuter complaint trends, RA 11314 student discount compliance, and TODA resolution performance across Taguig City.</p>
+</div>
+<div class="flex flex-wrap items-center gap-3 shrink-0">
+<div class="relative">
+<select aria-label="Date range" class="h-11 pl-3.5 pr-9 rounded-lg bg-surface-container-lowest border border-outline-variant text-body-sm font-body-sm font-medium text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary shadow-sm cursor-pointer" id="dateRangeSelect">
+<option value="30d">Oct 2025 (Last 30 Days)</option>
+<option value="90d">Q3 2025 (Last 90 Days)</option>
+<option value="ytd">Year to Date (2025)</option>
+</select>
+</div>
+<button class="h-11 px-4 rounded-lg bg-primary-container hover:bg-primary text-on-primary text-body-sm font-body-sm font-semibold inline-flex items-center gap-2 shadow-sm transition-all duration-200 active:scale-95" id="exportPdfBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+<span>Export Report PDF</span>
+</button>
+</div>
+</section>
+<!-- 2. 4 KPI Summary Cards -->
+<section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+<!-- KPI 1 -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<span class="text-label-sm font-label-sm text-on-surface-variant">TOTAL COMPLAINTS (30D)</span>
+<span class="material-symbols-outlined text-primary-container text-[20px]">analytics</span>
+</div>
+<div class="flex items-baseline justify-between gap-2">
+<span class="text-headline-lg font-headline-lg text-on-surface">167</span>
+<span class="px-2.5 py-1 rounded-full bg-error-container text-on-error-container text-label-sm font-label-sm">+12% vs last mo</span>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<span class="text-label-sm font-label-sm text-on-surface-variant">AVG. RESOLUTION TIME</span>
+<span class="material-symbols-outlined text-primary-container text-[20px]">schedule</span>
+</div>
+<div class="flex items-baseline justify-between gap-2">
+<span class="text-headline-lg font-headline-lg text-on-surface">18.4 hrs</span>
+<span class="px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed text-label-sm font-label-sm">Within 72h SLA</span>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<span class="text-label-sm font-label-sm text-on-surface-variant">RA 11314 COMPLIANCE</span>
+<span class="material-symbols-outlined text-secondary text-[20px]">school</span>
+</div>
+<div class="flex items-baseline justify-between gap-2">
+<span class="text-headline-lg font-headline-lg text-on-surface">91.4%</span>
+<span class="px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed text-label-sm font-label-sm">20% Student Discount</span>
+</div>
+</div>
+<!-- KPI 4 -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<span class="text-label-sm font-label-sm text-on-surface-variant">REFUNDS ISSUED (30D)</span>
+<span class="material-symbols-outlined text-primary-container text-[20px]">payments</span>
+</div>
+<div class="flex items-baseline justify-between gap-2">
+<span class="text-headline-lg font-headline-lg text-on-surface">₱18,450</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high text-on-primary-fixed-variant text-label-sm font-label-sm">134 cases resolved</span>
+</div>
+</div>
+</section>
+<!-- 3. Main Analytics Grid (2 Columns) -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- Left/Wide Column (8 cols) -->
+<div class="lg:col-span-8 space-y-6">
+<!-- a) Complaint Volume & Resolution Trend -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 shadow-sm space-y-5">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div>
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Complaint Volume &amp; Resolution Trend</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Weekly filed vs. resolved commuter reports over the last 30 days</p>
+</div>
+<div class="flex items-center gap-4 text-label-sm font-label-sm">
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded-sm bg-primary-container inline-block"></span>
+<span class="text-on-surface">Filed Complaints</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded-sm bg-secondary-container inline-block"></span>
+<span class="text-on-surface">Resolved Cases</span>
+</div>
+</div>
+</div>
+<!-- Clean CSS Bar Chart -->
+<div class="pt-2">
+<div class="grid grid-cols-5 gap-4 items-end h-56 border-b border-outline-variant pb-3 px-2">
+<!-- Week 1 -->
+<div class="flex flex-col items-center gap-2 h-full justify-end group">
+<div class="flex items-end gap-1.5 h-44 w-full justify-center">
+<div class="w-5 sm:w-7 bg-primary-container rounded-t-md transition-all duration-300 group-hover:opacity-90" style="height: 62%;" title="Week 1 Filed: 31"></div>
+<div class="w-5 sm:w-7 bg-secondary-container rounded-t-md transition-all duration-300 group-hover:opacity-90" style="height: 54%;" title="Week 1 Resolved: 27"></div>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Oct 1–6</span>
+</div>
+<!-- Week 2 -->
+<div class="flex flex-col items-center gap-2 h-full justify-end group">
+<div class="flex items-end gap-1.5 h-44 w-full justify-center">
+<div class="w-5 sm:w-7 bg-primary-container rounded-t-md transition-all duration-300 group-hover:opacity-90" style="height: 76%;" title="Week 2 Filed: 38"></div>
+<div class="w-5 sm:w-7 bg-secondary-container rounded-t-md transition-all duration-300 group-hover:opacity-90" style="height: 68%;" title="Week 2 Resolved: 34"></div>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Oct 7–13</span>
+</div>
+<!-- Week 3 -->
+<div class="flex flex-col items-center gap-2 h-full justify-end group">
+<div class="flex items-end gap-1.5 h-44 w-full justify-center">
+<div class="w-5 sm:w-7 bg-primary-container rounded-t-md transition-all duration-300 group-hover:opacity-90" style="height: 88%;" title="Week 3 Filed: 44"></div>
+<div class="w-5 sm:w-7 bg-secondary-container rounded-t-md transition-all duration-300 group-hover:opacity-90" style="height: 78%;" title="Week 3 Resolved: 39"></div>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Oct 14–20</span>
+</div>
+<!-- Week 4 -->
+<div class="flex flex-col items-center gap-2 h-full justify-end group">
+<div class="flex items-end gap-1.5 h-44 w-full justify-center">
+<div class="w-5 sm:w-7 bg-primary-container rounded-t-md transition-all duration-300 group-hover:opacity-90" style="height: 68%;" title="Week 4 Filed: 34"></div>
+<div class="w-5 sm:w-7 bg-secondary-container rounded-t-md transition-all duration-300 group-hover:opacity-90" style="height: 64%;" title="Week 4 Resolved: 32"></div>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Oct 21–27</span>
+</div>
+<!-- Week 5 -->
+<div class="flex flex-col items-center gap-2 h-full justify-end group">
+<div class="flex items-end gap-1.5 h-44 w-full justify-center">
+<div class="w-5 sm:w-7 bg-primary-container rounded-t-md transition-all duration-300 group-hover:opacity-90" style="height: 40%;" title="Oct 28–30 Filed: 20"></div>
+<div class="w-5 sm:w-7 bg-secondary-container rounded-t-md transition-all duration-300 group-hover:opacity-90" style="height: 36%;" title="Oct 28–30 Resolved: 18"></div>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Oct 28–30</span>
+</div>
+</div>
+<div class="flex justify-between items-center pt-3 text-body-sm font-body-sm text-on-surface-variant">
+<span>Peak filing: <strong class="text-on-surface">Oct 14–20 (44 reports)</strong></span>
+<span>Overall resolution rate: <strong class="text-primary-container">89.8%</strong></span>
+</div>
+</div>
+</div>
+<!-- b) Violations Breakdown -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 shadow-sm space-y-5">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Violations Breakdown</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Distribution of 167 verified commuter complaints by offense category</p>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant text-label-sm font-label-sm">167 TOTAL</span>
+</div>
+<div class="space-y-4">
+<!-- Item 1 -->
+<div class="space-y-1.5">
+<div class="flex justify-between text-body-sm font-body-sm">
+<span class="font-medium text-on-surface">Refused 20% Student/PWD/Senior Discount</span>
+<span class="font-label-md text-label-md text-on-surface">42% <span class="text-on-surface-variant font-normal">/ 70 cases</span></span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container-low overflow-hidden">
+<div class="h-full rounded-full bg-primary-container" style="width: 42%"></div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="space-y-1.5">
+<div class="flex justify-between text-body-sm font-body-sm">
+<span class="font-medium text-on-surface">Overcharging Above Matrix</span>
+<span class="font-label-md text-label-md text-on-surface">31% <span class="text-on-surface-variant font-normal">/ 52 cases</span></span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container-low overflow-hidden">
+<div class="h-full rounded-full bg-secondary-container" style="width: 31%"></div>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="space-y-1.5">
+<div class="flex justify-between text-body-sm font-body-sm">
+<span class="font-medium text-on-surface">Refusal to Convey / Snubbed</span>
+<span class="font-label-md text-label-md text-on-surface">14% <span class="text-on-surface-variant font-normal">/ 23 cases</span></span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container-low overflow-hidden">
+<div class="h-full rounded-full bg-surface-tint" style="width: 14%"></div>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="space-y-1.5">
+<div class="flex justify-between text-body-sm font-body-sm">
+<span class="font-medium text-on-surface">Reckless Driving / Speeding</span>
+<span class="font-label-md text-label-md text-on-surface">8% <span class="text-on-surface-variant font-normal">/ 13 cases</span></span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container-low overflow-hidden">
+<div class="h-full rounded-full bg-error" style="width: 8%"></div>
+</div>
+</div>
+<!-- Item 5 -->
+<div class="space-y-1.5">
+<div class="flex justify-between text-body-sm font-body-sm">
+<span class="font-medium text-on-surface">Colorum / Unregistered Plate</span>
+<span class="font-label-md text-label-md text-on-surface">5% <span class="text-on-surface-variant font-normal">/ 9 cases</span></span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container-low overflow-hidden">
+<div class="h-full rounded-full bg-tertiary-container" style="width: 5%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column (4 cols) -->
+<div class="lg:col-span-4 space-y-6">
+<!-- a) Top Flagged TODA Zones -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-5 shadow-sm space-y-4">
+<div class="flex items-center justify-between">
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Top Flagged TODA Zones</h2>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">local_taxi</span>
+</div>
+<div class="divide-y divide-outline-variant">
+<div class="py-3 flex items-center justify-between gap-2">
+<div>
+<div class="text-label-md font-label-md text-on-surface">SIG-TODA</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant">38 incidents • 84% compliance</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-error-container text-on-error-container text-label-sm font-label-sm">FLAGGED</span>
+</div>
+<div class="py-3 flex items-center justify-between gap-2">
+<div>
+<div class="text-label-md font-label-md text-on-surface">WBNHS-TODA</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant">29 incidents • 88% compliance</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed text-label-sm font-label-sm">WATCHLIST</span>
+</div>
+<div class="py-3 flex items-center justify-between gap-2">
+<div>
+<div class="text-label-md font-label-md text-on-surface">TUK-TODA</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant">19 incidents • 93% compliance</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed text-label-sm font-label-sm">MONITORED</span>
+</div>
+<div class="pt-3 flex items-center justify-between gap-2">
+<div>
+<div class="text-label-md font-label-md text-on-surface">DOST-TODA</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant">14 incidents • 96% compliance</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high text-on-primary-fixed-variant text-label-sm font-label-sm">COMPLIANT</span>
+</div>
+</div>
+</div>
+<!-- b) Peak Incident Hours & Hotspots -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-5 shadow-sm space-y-4">
+<div class="flex items-center justify-between">
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Peak Incident Hours &amp; Hotspots</h2>
+<span class="material-symbols-outlined text-secondary text-[20px]">schedule</span>
+</div>
+<div class="rounded-lg bg-surface-container-low border-l-4 border-l-secondary-container p-3.5 space-y-1">
+<div class="text-label-sm font-label-sm text-secondary">PEAK COMPLAINT WINDOW</div>
+<div class="text-headline-sm font-headline-sm text-on-surface">06:30 AM – 08:30 AM</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">School &amp; morning commute rush</p>
+</div>
+<div class="space-y-2.5">
+<div class="text-label-sm font-label-sm text-on-surface-variant">TOP REPORTED CORRIDORS</div>
+<div class="flex items-center gap-2.5 p-2.5 rounded-lg bg-surface-container-low">
+<span class="material-symbols-outlined text-primary-container text-[18px]">route</span>
+<span class="text-body-sm font-body-sm font-medium text-on-surface">WBNHS Gate 1 ⇄ FTI Terminal</span>
+</div>
+<div class="flex items-center gap-2.5 p-2.5 rounded-lg bg-surface-container-low">
+<span class="material-symbols-outlined text-primary-container text-[18px]">route</span>
+<span class="text-body-sm font-body-sm font-medium text-on-surface">Signal Village ⇄ Market! Market!</span>
+</div>
+</div>
+</div>
+<!-- c) SLA & TMO Escalation Summary -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-5 shadow-sm space-y-4">
+<div class="flex items-center justify-between">
+<h2 class="text-headline-sm font-headline-sm text-on-surface">SLA &amp; TMO Escalation Summary</h2>
+<span class="material-symbols-outlined text-primary-container text-[20px]">verified</span>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="p-3 rounded-lg bg-surface-container-low">
+<div class="text-headline-md font-headline-md text-primary-container">94.7%</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant">Resolved within 72h SLA</div>
+</div>
+<div class="p-3 rounded-lg bg-error-container/50">
+<div class="text-headline-md font-headline-md text-error">3</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant">Escalated to TMO</div>
+</div>
+</div>
+<a class="w-full h-11 rounded-lg bg-secondary-container hover:bg-secondary-fixed-dim text-on-secondary-fixed text-body-sm font-body-sm font-semibold inline-flex items-center justify-center gap-2 transition-all duration-200 active:scale-95" href="#">
+<span>View Reports Queue</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- Toast Feedback for Export -->
+<div class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-inverse-surface text-inverse-on-surface shadow-lg text-body-sm font-body-sm" id="exportToast">
+<span class="material-symbols-outlined text-secondary-container text-[20px]">check_circle</span>
+<span>Generating PARA PO! Analytics PDF report...</span>
+</div>
+<script>
+    const exportBtn = document.getElementById('exportPdfBtn');
+    const toast = document.getElementById('exportToast');
+
+    exportBtn.addEventListener('click', () => {
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3000);
+    });
+  </script>
+</body></html>
