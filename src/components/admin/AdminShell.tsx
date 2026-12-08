@@ -48,7 +48,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen flex flex-col bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
       {/* TopNavBar */}
       <header className="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant/60 shadow-sm h-16 flex items-center">
-        <div className="flex justify-between items-center w-full px-4 sm:px-6 max-w-7xl mx-auto gap-4">
+        <div className="flex justify-between items-center w-full px-4 sm:px-6 lg:px-8 gap-4">
           <div className="flex items-center gap-4 md:gap-8">
             <button
               type="button"
@@ -319,7 +319,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       </header>
 
       {/* Main Workspace: Left SideNavBar + Content */}
-      <div className="flex flex-1 min-h-0 max-w-7xl w-full mx-auto">
+      <div className="flex flex-1 min-h-0 w-full">
         <AdminSidebar onQuickDispatch={() => setDispatchModalOpen(true)} />
 
         {/* Page Content */}
