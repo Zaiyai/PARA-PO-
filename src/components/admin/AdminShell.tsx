@@ -1,11 +1,13 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { AdminAvatar, useAdmin } from "@/components/admin/AdminContext";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
 import { createClient } from "@/utils/supabase/client";
+import logo from "../../../assets/para-po-logo.png";
 
 const TOP_NAV_ITEMS = [
   { href: "/admin", label: "Incident Reports" },
@@ -77,12 +79,13 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               href="/admin"
               className="text-headline-md font-headline-md font-extrabold tracking-tight text-primary flex items-center gap-2 shrink-0"
             >
-              <span
-                className="material-symbols-outlined text-primary"
-                style={{ fontVariationSettings: "'FILL' 1" }}
-              >
-                local_taxi
-              </span>
+              <Image
+                src={logo}
+                alt="PARA PO! logo"
+                width={36}
+                height={36}
+                className="w-9 h-9 rounded-full object-cover border border-outline-variant shrink-0"
+              />
               <span>PARA PO!</span>
             </Link>
             <nav

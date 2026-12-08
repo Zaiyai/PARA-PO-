@@ -1,8 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLanguage } from "@/components/LanguageContext";
+import logo from "../../assets/para-po-logo.png";
 
 export function Header() {
   const pathname = usePathname();
@@ -13,11 +15,13 @@ export function Header() {
     <header className="fixed top-0 left-0 right-0 w-full z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe">
       <div className="max-w-md mx-auto h-20 px-margin flex items-center justify-between gap-2">
         <Link href="/" className="flex items-center gap-2 min-w-0 flex-1">
-          <div className="w-9 h-9 min-[360px]:w-10 min-[360px]:h-10 rounded-full bg-primary-container flex items-center justify-center shrink-0 shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
-            <span className="material-symbols-outlined text-on-primary text-[20px] min-[360px]:text-[22px]">
-              local_taxi
-            </span>
-          </div>
+          <Image
+            src={logo}
+            alt="PARA PO! logo"
+            width={40}
+            height={40}
+            className="w-10 h-10 rounded-full object-cover border border-outline-variant shrink-0"
+          />
           <div className="flex flex-col min-w-0">
             <div className="flex items-center gap-space-xs">
               <span className="font-headline-sm text-base min-[360px]:text-headline-sm font-bold text-primary tracking-tight truncate">
