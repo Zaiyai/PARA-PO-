@@ -11,6 +11,7 @@ export const SIDE_NAV_ITEMS = [
   { href: "/admin", label: "Reports Queue", icon: "assignment" },
   { href: "/admin/toda", label: "TODA Registry", icon: "local_taxi" },
   { href: "/admin/fare-matrix", label: "Fare Matrix", icon: "payments" },
+  { href: "/admin/analytics", label: "Analytics", icon: "analytics" },
   { href: "/admin/settings", label: "System Settings", icon: "settings" },
 ];
 
