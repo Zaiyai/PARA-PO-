@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { Suspense } from "react";
 import "./globals.css";
 import { AppShell } from "@/components/AppShell";
 
@@ -53,7 +54,9 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-surface font-body-md text-on-surface antialiased flex flex-col min-h-screen">
-        <AppShell>{children}</AppShell>
+        <Suspense fallback={<div className="min-h-screen bg-surface" />}>
+          <AppShell>{children}</AppShell>
+        </Suspense>
       </body>
     </html>
   );

@@ -10,8 +10,8 @@
 --     at display time as "PP-TAG-<YYYY>-<id>" (see case_no helper below).
 --   * All tables carry created_at/updated_at with an auto trigger.
 --   * Row Level Security is ON. Anonymous intake + public reads allowed;
---     writes for reports are owner-only; admin writes go through the
---     service-role / edge functions (which bypass RLS).
+--        writes for reports are owner-only; admin writes go through
+--        server-only secret-key API routes (which bypass RLS).
 --   * No seed data in this file — insert lookup data via SQL or the UI.
 -- =====================================================================
 
@@ -65,9 +65,34 @@ create table public.toda (
   name        text not null,                       -- e.g. 'Western Bicutan NHS TODA'
   district    text not null check (district in ('District 1', 'District 2')),
   barangay    text not null,
+  president   text not null default 'Pres. TBD',
+  units_count integer not null default 50 check (units_count >= 0),
+  status      text not null default 'Good Standing'
+              check (status in ('Good Standing', 'Probation', 'Suspended')),
+  active_complaints integer not null default 0 check (active_complaints >= 0),
+  location    text not null default 'Main Barangay Terminal',
+  contact     text not null default '',
+  hours       text not null default '',
+  units_label text not null default '50 Registered Sidecars',
+  tarifa      text not null default 'Official Tarifa: Pending verification',
+  inspection  text not null default 'Not inspected',
+  incidents   text not null default '0 reports this month',
   created_at  timestamptz not null default now(),
   updated_at  timestamptz not null default now()
 );
+
+-- Keep existing databases compatible with the admin registry editor.
+alter table public.toda add column if not exists president text not null default 'Pres. TBD';
+alter table public.toda add column if not exists units_count integer not null default 50;
+alter table public.toda add column if not exists status text not null default 'Good Standing';
+alter table public.toda add column if not exists active_complaints integer not null default 0;
+alter table public.toda add column if not exists location text not null default 'Main Barangay Terminal';
+alter table public.toda add column if not exists contact text not null default '';
+alter table public.toda add column if not exists hours text not null default '';
+alter table public.toda add column if not exists units_label text not null default '50 Registered Sidecars';
+alter table public.toda add column if not exists tarifa text not null default 'Official Tarifa: Pending verification';
+alter table public.toda add column if not exists inspection text not null default 'Not inspected';
+alter table public.toda add column if not exists incidents text not null default '0 reports this month';
 
 -- ---------------------------------------------------------------------
 -- Fare matrix
@@ -105,6 +130,7 @@ create table public.reports (
   complainant_label     text,                         -- optional display label, e.g. 'Anonymous Complainant'
   -- Operational references
   fare_route_id         bigint references public.fare_routes(id) on delete set null, -- route at time of filing
+  reported_route        text,                         -- route description submitted when a route ID is unavailable
   body_number           text not null,                -- e.g. 'WBNHS-087' (unit identity not in scope)
   violation_category_id bigint references public.violation_categories(id) on delete set null,
   violation             text,                         -- free-text violation narrative
@@ -188,7 +214,7 @@ create trigger trg_timeline_updated    before update on public.report_timeline f
 -- Usage: select id, public.report_case_no(r) as case_no from reports r;
 create or replace function public.report_case_no(r public.reports)
 returns text language sql stable as $$
-  select 'PP-TAG-' || to_char(r.created_at, 'YYYY') || '-' || r.id;
+  select 'PP-TAG-' || to_char(r.created_at at time zone 'Asia/Manila', 'YYYY') || '-' || r.id;
 $$;
 
 -- Convenience view: reports with case_no, TODA code, route label, category.
@@ -225,19 +251,19 @@ alter table public.reports             enable row level security;
 alter table public.report_timeline     enable row level security;
 alter table public.report_evidence     enable row level security;
 
--- --- violation_categories: public read; admin-only writes via service role ---
+-- --- violation_categories: public read; server-only admin writes ---
 create policy "violation_categories_read" on public.violation_categories
   for select using (true);
 create policy "violation_categories_admin_write" on public.violation_categories
   for all to service_role using (true) with check (true);
 
--- --- toda: public read; admin-only writes ---
+-- --- toda: public read; server-only admin writes ---
 create policy "toda_read" on public.toda
   for select using (true);
 create policy "toda_admin_write" on public.toda
   for all to service_role using (true) with check (true);
 
--- --- fare_routes: public read; admin-only writes ---
+-- --- fare_routes: public read; server-only admin writes ---
 create policy "fare_routes_read" on public.fare_routes
   for select using (true);
 create policy "fare_routes_admin_write" on public.fare_routes
@@ -249,7 +275,7 @@ create policy "fare_routes_admin_write" on public.fare_routes
 create policy "reports_insert" on public.reports
   for insert
   with check (
-    reporter_user_id is null
+    (reporter_user_id is null and keep_anonymous)
     or reporter_user_id = auth.uid()
     or auth.role() = 'service_role'
   );
@@ -258,7 +284,7 @@ create policy "reports_insert" on public.reports
 create policy "reports_read" on public.reports
   for select using (true);
 
--- Update: only the owning signed-in reporter, or service role (admin).
+-- Update: only the owning signed-in reporter, or server-side admin key.
 create policy "reports_update_owner" on public.reports
   for update using (
     auth.role() = 'service_role'

@@ -72,6 +72,8 @@ function TrackCaseInner({ initialParam }: { initialParam: string | null }) {
   const [selectedCase, setSelectedCase] = useState<CaseDossier | null>(null);
   const [evidenceList, setEvidenceList] = useState(INITIAL_EVIDENCE);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [isSearching, setIsSearching] = useState(false);
+  const [lookupError, setLookupError] = useState("");
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const proofInputRef = useRef<HTMLInputElement>(null);
 
@@ -88,15 +90,40 @@ function TrackCaseInner({ initialParam }: { initialParam: string | null }) {
     }, 4000);
   };
 
-  const handleSearch = () => {
+  const handleSearch = async () => {
     const found = lookupCase(searchQuery, storedCasesJson);
     if (found) {
       setSelectedCase(found);
+      setLookupError("");
       showToast(`Loaded case file #${found.caseNumber}.`);
-    } else {
-      showToast(
-        `No exact match for "${searchQuery}". Try PP-TAG-2025-8841, WBNHS-087, or BGBY-2025-11.`
+      return;
+    }
+
+    setLookupError("");
+    setIsSearching(true);
+    try {
+      const response = await fetch(
+        `/api/track?case=${encodeURIComponent(searchQuery)}`
       );
+      const result: unknown = await response.json();
+      if (!response.ok) {
+        const message =
+          typeof result === "object" &&
+          result !== null &&
+          "error" in result &&
+          typeof result.error === "string"
+            ? result.error
+            : "Unable to load this case.";
+        setLookupError(message);
+        return;
+      }
+      setSelectedCase(result as CaseDossier);
+      showToast(`Loaded case file #${searchQuery}.`);
+    } catch (error) {
+      console.error("Case lookup request failed:", error);
+      setLookupError("Case lookup failed. Check your connection and try again.");
+    } finally {
+      setIsSearching(false);
     }
   };
 
@@ -175,7 +202,7 @@ function TrackCaseInner({ initialParam }: { initialParam: string | null }) {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               onKeyDown={(e) => {
-                if (e.key === "Enter") handleSearch();
+                if (e.key === "Enter") void handleSearch();
               }}
             />
             {searchQuery && (
@@ -195,12 +222,13 @@ function TrackCaseInner({ initialParam }: { initialParam: string | null }) {
             <button
               className="flex-1 h-12 bg-primary text-on-primary font-headline-sm text-headline-sm rounded-lg flex items-center justify-center gap-space-xs active:scale-98 transition-transform shadow-sm cursor-pointer"
               type="button"
-              onClick={handleSearch}
+              disabled={isSearching}
+              onClick={() => void handleSearch()}
             >
               <span className="material-symbols-outlined text-[18px]">
                 manage_search
               </span>
-              <span>Search Case</span>
+              <span>{isSearching ? "Searching..." : "Search Case"}</span>
             </button>
             <button
               aria-label="Scan QR Code"
@@ -217,6 +245,11 @@ function TrackCaseInner({ initialParam }: { initialParam: string | null }) {
               </span>
             </button>
           </div>
+          {lookupError && (
+            <p role="alert" className="text-body-sm text-error">
+              {lookupError}
+            </p>
+          )}
         </div>
       </section>
 

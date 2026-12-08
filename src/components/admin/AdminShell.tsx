@@ -2,9 +2,10 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { AdminAvatar, useAdmin } from "@/components/admin/AdminContext";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
+import { createClient } from "@/utils/supabase/client";
 
 const TOP_NAV_ITEMS = [
   { href: "/admin", label: "Incident Reports" },
@@ -23,13 +24,25 @@ const SEARCH_PLACEHOLDERS: Record<string, string> = {
 
 export function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const { globalSearch, setGlobalSearch, showToast } = useAdmin();
+  const router = useRouter();
+  const { globalSearch, setGlobalSearch, showToast, isLoading } = useAdmin();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
   const [dispatchModalOpen, setDispatchModalOpen] = useState(false);
   const [dispatchUnit, setDispatchUnit] = useState("WBNHS-TODA Marshal Desk");
   const [dispatchNote, setDispatchNote] = useState("");
+
+  const handleSignOut = async () => {
+    const supabase = createClient();
+    const { error } = await supabase.auth.signOut();
+    if (error) {
+      showToast("Unable to sign out. Please try again.");
+      return;
+    }
+    router.replace("/login");
+    router.refresh();
+  };
 
   const isRouteActive = (href: string) =>
     href === "/admin" ? pathname === "/admin" : pathname.startsWith(href);
@@ -144,6 +157,16 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               className="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all duration-200 active:scale-95 cursor-pointer"
             >
               <span className="material-symbols-outlined">help</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleSignOut}
+              className="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors"
+              title="Sign out"
+              aria-label="Sign out"
+            >
+              <span className="material-symbols-outlined">logout</span>
             </button>
 
             <div className="h-6 w-px bg-outline-variant mx-1 hidden sm:block" />
@@ -323,7 +346,15 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         <AdminSidebar onQuickDispatch={() => setDispatchModalOpen(true)} />
 
         {/* Page Content */}
-        <div className="flex-1 min-w-0 flex flex-col">{children}</div>
+        <div className="flex-1 min-w-0 flex flex-col">
+          {isLoading ? (
+            <p role="status" className="p-8 text-body-sm text-on-surface-variant">
+              Loading database records...
+            </p>
+          ) : (
+            children
+          )}
+        </div>
       </div>
 
       {/* Quick Dispatch Modal */}

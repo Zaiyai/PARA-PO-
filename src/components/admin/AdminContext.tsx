@@ -1,6 +1,12 @@
 "use client";
 
-import React, { createContext, useCallback, useContext, useState } from "react";
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+} from "react";
 import {
   ADMIN_ASSETS,
   AdminReport,
@@ -8,11 +14,8 @@ import {
   AuditChange,
   FareRouteRecord,
   FareStatus,
-  INITIAL_ADMIN_REPORTS,
   INITIAL_ADMIN_ROLES,
   INITIAL_AUDIT_CHANGES,
-  INITIAL_FARE_ROUTES,
-  INITIAL_TODA_REGISTRY,
   ReportStatus,
   TodaRecord,
   TodaStanding,
@@ -20,16 +23,24 @@ import {
 
 interface AdminContextValue {
   reports: AdminReport[];
-  updateReportStatus: (id: string, status: ReportStatus) => void;
+  updateReportStatus: (id: string, status: ReportStatus) => Promise<boolean>;
+  deleteReport: (id: string) => Promise<boolean>;
   todas: TodaRecord[];
-  addToda: (toda: TodaRecord) => void;
-  updateTodaStatus: (code: string, status: TodaStanding) => void;
+  addToda: (toda: TodaRecord) => Promise<boolean>;
+  updateTodaStatus: (code: string, status: TodaStanding) => Promise<boolean>;
+  deleteToda: (code: string) => Promise<boolean>;
   fareRoutes: FareRouteRecord[];
   updateFareRoute: (
     code: string,
     updates: Partial<Pick<FareRouteRecord, "regular" | "discount" | "solo" | "status">>
-  ) => void;
-  addFareRoute: (route: FareRouteRecord) => void;
+  ) => Promise<boolean>;
+  addFareRoute: (
+    route: FareRouteRecord,
+    todaCode: string,
+    origin: string,
+    destination: string
+  ) => Promise<boolean>;
+  deleteFareRoute: (code: string) => Promise<boolean>;
   roles: AdminRoleRecord[];
   addRole: (role: Omit<AdminRoleRecord, "id">) => void;
   updateRole: (id: string, updates: Partial<AdminRoleRecord>) => void;
@@ -38,21 +49,46 @@ interface AdminContextValue {
   globalSearch: string;
   setGlobalSearch: (q: string) => void;
   showToast: (message: string) => void;
+  isLoading: boolean;
 }
 
 const AdminContext = createContext<AdminContextValue | null>(null);
 
+async function requestAdminApi<T>(
+  resource: string,
+  method: "GET" | "POST" | "PATCH" | "DELETE",
+  body?: object
+): Promise<T> {
+  const response = await fetch(`/api/admin?resource=${resource}`, {
+    method,
+    headers: body ? { "Content-Type": "application/json" } : undefined,
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const result: unknown = await response.json();
+  if (!response.ok) {
+    const message =
+      typeof result === "object" &&
+      result !== null &&
+      "error" in result &&
+      typeof result.error === "string"
+        ? result.error
+        : "The database request failed.";
+    throw new Error(message);
+  }
+  return result as T;
+}
+
 export function AdminProvider({ children }: { children: React.ReactNode }) {
-  const [reports, setReports] = useState<AdminReport[]>(INITIAL_ADMIN_REPORTS);
-  const [todas, setTodas] = useState<TodaRecord[]>(INITIAL_TODA_REGISTRY);
-  const [fareRoutes, setFareRoutes] =
-    useState<FareRouteRecord[]>(INITIAL_FARE_ROUTES);
+  const [reports, setReports] = useState<AdminReport[]>([]);
+  const [todas, setTodas] = useState<TodaRecord[]>([]);
+  const [fareRoutes, setFareRoutes] = useState<FareRouteRecord[]>([]);
   const [roles, setRoles] = useState<AdminRoleRecord[]>(INITIAL_ADMIN_ROLES);
   const [auditChanges, setAuditChanges] = useState<AuditChange[]>(
     INITIAL_AUDIT_CHANGES
   );
   const [globalSearch, setGlobalSearch] = useState("");
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
 
   const showToast = useCallback((message: string) => {
     setToastMessage(message);
@@ -61,40 +97,154 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
     }, 3200);
   }, []);
 
+  useEffect(() => {
+    let active = true;
+    Promise.all([
+      requestAdminApi<AdminReport[]>("reports", "GET"),
+      requestAdminApi<TodaRecord[]>("todas", "GET"),
+      requestAdminApi<FareRouteRecord[]>("fare-routes", "GET"),
+    ])
+      .then(([loadedReports, loadedTodas, loadedFareRoutes]) => {
+        if (!active) return;
+        setReports(loadedReports);
+        setTodas(loadedTodas);
+        setFareRoutes(loadedFareRoutes);
+      })
+      .catch((error: unknown) => {
+        if (active) {
+          showToast(
+            error instanceof Error
+              ? error.message
+              : "Unable to load records from the database."
+          );
+        }
+      })
+      .finally(() => {
+        if (active) setIsLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [showToast]);
+
   const updateReportStatus = useCallback(
-    (id: string, status: ReportStatus) => {
+    async (id: string, status: ReportStatus) => {
+      try {
+        await requestAdminApi("reports", "PATCH", { id, status });
+      } catch (error) {
+        showToast(error instanceof Error ? error.message : "Report update failed.");
+        return false;
+      }
       setReports((prev) =>
         prev.map((r) => (r.id === id ? { ...r, status } : r))
       );
+      return true;
     },
-    []
+    [showToast]
   );
 
-  const addToda = useCallback((toda: TodaRecord) => {
-    setTodas((prev) => [toda, ...prev]);
-  }, []);
+  const deleteReport = useCallback(async (id: string) => {
+    try {
+      await requestAdminApi("reports", "DELETE", { id });
+    } catch (error) {
+      showToast(error instanceof Error ? error.message : "Report deletion failed.");
+      return false;
+    }
+    setReports((prev) => prev.filter((report) => report.id !== id));
+    return true;
+  }, [showToast]);
 
-  const updateTodaStatus = useCallback((code: string, status: TodaStanding) => {
+  const addToda = useCallback(async (toda: TodaRecord) => {
+    try {
+      const created = await requestAdminApi<TodaRecord>("todas", "POST", toda);
+      setTodas((prev) => [created, ...prev]);
+      return true;
+    } catch (error) {
+      showToast(error instanceof Error ? error.message : "TODA creation failed.");
+      return false;
+    }
+  }, [showToast]);
+
+  const updateTodaStatus = useCallback(async (code: string, status: TodaStanding) => {
+    try {
+      await requestAdminApi("todas", "PATCH", { code, status });
+    } catch (error) {
+      showToast(error instanceof Error ? error.message : "TODA update failed.");
+      return false;
+    }
     setTodas((prev) =>
       prev.map((t) => (t.code === code ? { ...t, status } : t))
     );
-  }, []);
+    return true;
+  }, [showToast]);
+
+  const deleteToda = useCallback(async (code: string) => {
+    try {
+      await requestAdminApi("todas", "DELETE", { code });
+    } catch (error) {
+      showToast(error instanceof Error ? error.message : "TODA deletion failed.");
+      return false;
+    }
+    setTodas((prev) => prev.filter((toda) => toda.code !== code));
+    return true;
+  }, [showToast]);
 
   const updateFareRoute = useCallback(
-    (
+    async (
       code: string,
       updates: Partial<Pick<FareRouteRecord, "regular" | "discount" | "solo" | "status">>
     ) => {
+      try {
+        await requestAdminApi("fare-routes", "PATCH", { code, ...updates });
+      } catch (error) {
+        showToast(error instanceof Error ? error.message : "Fare route update failed.");
+        return false;
+      }
       setFareRoutes((prev) =>
         prev.map((f) => (f.code === code ? { ...f, ...updates } : f))
       );
+      return true;
     },
-    []
+    [showToast]
   );
 
-  const addFareRoute = useCallback((route: FareRouteRecord) => {
-    setFareRoutes((prev) => [route, ...prev]);
-  }, []);
+  const addFareRoute = useCallback(async (
+    route: FareRouteRecord,
+    todaCode: string,
+    origin: string,
+    destination: string
+  ) => {
+    try {
+      const created = await requestAdminApi<FareRouteRecord>("fare-routes", "POST", {
+        code: route.code,
+        origin,
+        destination,
+        distance: route.distance,
+        via: route.via,
+        regular: route.regular,
+        solo: route.solo,
+        ordinance: route.ordinance,
+        todaCode,
+      });
+      setFareRoutes((prev) => [created, ...prev]);
+      return true;
+    } catch (error) {
+      showToast(error instanceof Error ? error.message : "Fare route creation failed.");
+      return false;
+    }
+  }, [showToast]);
+
+  const deleteFareRoute = useCallback(async (code: string) => {
+    try {
+      await requestAdminApi("fare-routes", "DELETE", { code });
+    } catch (error) {
+      showToast(error instanceof Error ? error.message : "Fare route deletion failed.");
+      return false;
+    }
+    setFareRoutes((prev) => prev.filter((route) => route.code !== code));
+    return true;
+  }, [showToast]);
 
   const addRole = useCallback((role: Omit<AdminRoleRecord, "id">) => {
     setRoles((prev) => [...prev, { ...role, id: `role-${Date.now()}` }]);
@@ -129,12 +279,15 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
       value={{
         reports,
         updateReportStatus,
+        deleteReport,
         todas,
         addToda,
         updateTodaStatus,
+        deleteToda,
         fareRoutes,
         updateFareRoute,
         addFareRoute,
+        deleteFareRoute,
         roles,
         addRole,
         updateRole,
@@ -143,6 +296,7 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
         globalSearch,
         setGlobalSearch,
         showToast,
+        isLoading,
       }}
     >
       {children}

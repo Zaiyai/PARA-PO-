@@ -2,7 +2,10 @@ export type ReportStatus =
   | "Pending Review"
   | "Under TODA Hearing"
   | "Escalated to TMO"
-  | "Resolved";
+  | "Resolved"
+  | "Rejected"
+  | "Duplicated"
+  | "Cancelled";
 
 export interface AdminReport {
   id: string;

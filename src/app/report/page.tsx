@@ -3,9 +3,7 @@
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { TERMINAL_ZONES, VIOLATION_CHIPS, type CaseDossier } from "@/lib/data";
-
-const DEFAULT_EVIDENCE_IMG =
-  "https://lh3.googleusercontent.com/aida-public/AB6AXuAPVB5uihmxcW0FFRbMZMocTWYzUpyWMZIeHaM0crNSIIPjGb_9MWixLO406jeFp3-9aeIUZD-vUvtFnEfkEzKQqQFN8RJPDPlHpxyiWJTamr6_uQIC5CEqk8IiyktMjR5K-BpNX6m9wXFtgpalYbUM_WCI9xiGZaiuxdQgKwHBXf8I6yIBkFjwnc7TGY1tY6fGefZb7quJVgD5l4_wqw_yj2srC_nThnIi_ecD5OJW";
+import { createClient } from "@/lib/supabase/client";
 
 export default function ReportPage() {
   const router = useRouter();
@@ -32,8 +30,9 @@ export default function ReportPage() {
 
   const [narrative, setNarrative] = useState("");
   const [isAnonymous, setIsAnonymous] = useState(true);
-  const [contactSms, setContactSms] = useState("0917-542-9912");
   const [submittedCaseId, setSubmittedCaseId] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   const currentTerminal =
     TERMINAL_ZONES.find((z) => z.value === terminal) ?? TERMINAL_ZONES[0];
@@ -70,16 +69,67 @@ export default function ReportPage() {
     const objectUrl = URL.createObjectURL(file);
     setAttachment({
       name: file.name,
-      meta: `Attached (${sizeMb} MB) • Ready for upload`,
+      meta: `Local preview only (${sizeMb} MB); not submitted`,
       url: objectUrl,
     });
   };
 
-  const handleSubmit = () => {
-    const newCaseId = "TFRB-2025-0892A";
+  const handleSubmit = async () => {
+    if (!sidecarNumber.trim()) {
+      setSubmitError("Enter the tricycle body number before submitting.");
+      return;
+    }
+
+    setSubmitError("");
+    setIsSubmitting(true);
+    const supabase = createClient();
+    const {
+      data: { user },
+      error: authError,
+    } = await supabase.auth.getUser();
+    if (authError) {
+      console.error("Unable to verify report submitter:", authError.message);
+      setSubmitError("Your session could not be verified. Please try again.");
+      setIsSubmitting(false);
+      return;
+    }
+    const reporterUserId = isAnonymous ? null : user?.id ?? null;
+    if (!isAnonymous && !reporterUserId) {
+      setSubmitError("Sign in before submitting a report with your identity.");
+      setIsSubmitting(false);
+      return;
+    }
+
     const selectedLabels = VIOLATION_CHIPS.filter((c) =>
       selectedViolations.includes(c.id)
     ).map((c) => c.label);
+    const { data: report, error } = await supabase
+      .from("reports")
+      .insert({
+        reporter_user_id: reporterUserId,
+        body_number: sidecarNumber.trim(),
+        reported_route: currentTerminal.label,
+        violation: selectedLabels.join(", ") || "Reported fare or service incident",
+        narrative: narrative.trim() || null,
+        overcharge_amount: diff > 0 ? Math.round(diff * 100) / 100 : null,
+        keep_anonymous: isAnonymous,
+        complainant_label: isAnonymous ? null : "Registered Commuter",
+      })
+      .select("id,created_at")
+      .single();
+
+    if (error) {
+      console.error("Unable to submit incident report:", error.message);
+      setSubmitError("Your report could not be saved. Please try again.");
+      setIsSubmitting(false);
+      return;
+    }
+
+    const reportYear = new Intl.DateTimeFormat("en-US", {
+      timeZone: "Asia/Manila",
+      year: "numeric",
+    }).format(new Date(report.created_at));
+    const newCaseId = `PP-TAG-${reportYear}-${report.id}`;
 
     const newCase: CaseDossier = {
       caseNumber: newCaseId,
@@ -110,7 +160,7 @@ export default function ReportPage() {
           icon: "mark_email_read",
           badgeText: isAnonymous
             ? "Anonymous Commuter Protection Enabled"
-            : `SMS Tracker: ${contactSms || "N/A"}`,
+            : "Registered Commuter",
         },
         {
           title: "Summons Transmitted",
@@ -148,6 +198,7 @@ export default function ReportPage() {
     }
 
     setSubmittedCaseId(newCaseId);
+    setIsSubmitting(false);
   };
 
   return (
@@ -467,7 +518,7 @@ export default function ReportPage() {
               Snap / Upload Evidence
             </span>
             <span className="font-label-sm text-label-sm text-on-surface-variant">
-              Sidecar body stencil, terminal signage, or fare slip
+              Local preview only; evidence upload is not configured yet
             </span>
           </button>
 
@@ -578,40 +629,24 @@ export default function ReportPage() {
           </label>
         </div>
 
-        {/* Optional SMS Tracking Field */}
-        <div className="flex flex-col gap-1">
-          <label
-            className="font-label-md text-label-md text-on-surface font-semibold flex items-center justify-between"
-            htmlFor="contact-sms"
-          >
-            <span>Mobile Phone (Optional SMS Tracker)</span>
-          </label>
-          <div className="relative">
-            <input
-              className="w-full h-12 bg-surface-container-low text-on-surface font-label-md text-label-md rounded-lg px-space-md pl-11 focus:bg-surface-container-lowest focus:outline-none transition-all shadow-inner"
-              id="contact-sms"
-              placeholder="09XX-XXX-XXXX"
-              type="tel"
-              value={contactSms}
-              onChange={(e) => setContactSms(e.target.value)}
-            />
-            <span className="material-symbols-outlined text-on-surface-variant absolute left-3 top-3 text-[22px]">
-              sms
-            </span>
-          </div>
-        </div>
+        {submitError && (
+          <p role="alert" className="text-error text-body-sm font-body-sm">
+            {submitError}
+          </p>
+        )}
 
         {/* Big Civic Submit Button */}
         <button
           className="w-full min-h-[52px] bg-primary text-on-primary rounded-xl font-headline-sm text-headline-sm font-bold flex items-center justify-center gap-2 shadow-md active:scale-[0.98] transition-all cursor-pointer"
           id="submit-btn"
           type="button"
-          onClick={handleSubmit}
+          onClick={() => void handleSubmit()}
+          disabled={isSubmitting}
         >
           <span className="material-symbols-outlined text-[20px]">
             arrow_forward
           </span>
-          <span>Submit Incident Report</span>
+          <span>{isSubmitting ? "Submitting..." : "Submit Incident Report"}</span>
         </button>
       </section>
 
@@ -637,9 +672,8 @@ export default function ReportPage() {
               {submittedCaseId}
             </div>
             <p className="font-body-sm text-body-sm text-on-surface-variant">
-              Your {isAnonymous ? "anonymous " : ""}report was dispatched to{" "}
-              {currentTerminal.label} Marshal Desk.
-              {contactSms ? ` SMS tracker sent to ${contactSms}.` : ""}
+              Your {isAnonymous ? "anonymous " : ""}report was saved as{" "}
+              {submittedCaseId} and is pending review by Taguig City dispatch.
             </p>
             <div className="flex flex-col gap-2 w-full mt-2">
               <button

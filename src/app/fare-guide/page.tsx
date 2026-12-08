@@ -1,13 +1,26 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   DEST_OPTIONS,
   ORIGIN_OPTIONS,
   ROUTE_RATES,
-  TARIFF_ROUTES,
+  type RouteTariff,
 } from "@/lib/data";
+import { createClient } from "@/lib/supabase/client";
+
+type FareRouteRow = {
+  code: string;
+  origin: string;
+  destination: string;
+  via: string | null;
+  distance_kms: number | null;
+  regular_fare: number;
+  discounted_fare: number | null;
+  solo_fare: number | null;
+  toda: { code: string; barangay: string } | null;
+};
 
 const BARANGAY_FILTERS = [
   { id: "all", label: "All Barangays" },
@@ -19,6 +32,9 @@ const BARANGAY_FILTERS = [
 ] as const;
 
 export default function FareGuidePage() {
+  const [tariffRoutes, setTariffRoutes] = useState<RouteTariff[]>([]);
+  const [isLoadingRoutes, setIsLoadingRoutes] = useState(true);
+  const [routesError, setRoutesError] = useState("");
   const [origin, setOrigin] = useState("wbnhs");
   const [dest, setDest] = useState("arca");
   const [isDiscount, setIsDiscount] = useState(false);
@@ -26,6 +42,66 @@ export default function FareGuidePage() {
   const [selectedBrgy, setSelectedBrgy] = useState<string>("all");
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    const loadFareRoutes = async () => {
+      try {
+        const supabase = createClient();
+        const { data, error } = await supabase
+          .from("fare_routes")
+          .select(
+            "code,origin,destination,via,distance_kms,regular_fare,discounted_fare,solo_fare,toda(code,barangay)"
+          )
+          .eq("status", "verified")
+          .order("code")
+          .overrideTypes<FareRouteRow[], { merge: false }>();
+        if (!active) return;
+        if (error) {
+          console.error("Unable to load public fare matrix:", error.message);
+          setRoutesError("Fare routes could not be loaded. Please try again later.");
+          return;
+        }
+        const toBarangayKey = (name: string): RouteTariff["brgy"] => {
+          const value = name.toLowerCase();
+          if (value.includes("western")) return "wbicutan";
+          if (value.includes("signal")) return "signal";
+          if (value.includes("fort") || value.includes("pembo")) return "fort";
+          if (value.includes("tipas") || value.includes("ligid")) return "tipas";
+          return "ubicutan";
+        };
+        setTariffRoutes(
+          data.map((route) => ({
+            id: route.code,
+            brgy: toBarangayKey(route.toda?.barangay ?? ""),
+            todaCode: route.toda?.code ?? "TODA",
+            distance:
+              route.distance_kms === null ? "—" : `${route.distance_kms} km`,
+            origin: route.origin,
+            destination: route.destination,
+            description: route.via ?? "",
+            regular: Number(route.regular_fare),
+            discounted: Number(
+              route.discounted_fare ?? Number(route.regular_fare) * 0.8
+            ),
+            special: Number(route.solo_fare ?? 0),
+          }))
+        );
+      } catch (error) {
+        console.error("Unable to load public fare matrix:", error);
+        if (active) {
+        setRoutesError("Fare routes could not be loaded. Please try again later.");
+        }
+      } finally {
+        if (active) setIsLoadingRoutes(false);
+      }
+    };
+    void loadFareRoutes();
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
@@ -35,7 +111,32 @@ export default function FareGuidePage() {
     }, 3500);
   };
 
-  const pricing = ROUTE_RATES[`${origin}-${dest}`] ?? { reg: 15, special: 40 };
+  const originTerms: Record<string, string[]> = {
+    wbnhs: ["wbnhs"],
+    dost: ["dost"],
+    signal: ["signal"],
+    bagumbayan: ["bagumbayan"],
+    tipas: ["tipas", "ligid"],
+  };
+  const destinationTerms: Record<string, string[]> = {
+    arca: ["arca", "fti"],
+    smbicutan: ["bicutan"],
+    marketmarket: ["market"],
+    tenement: ["tenement"],
+    napindan: ["napindan"],
+  };
+  const databaseRoute = tariffRoutes.find((route) => {
+    const routeOrigin = route.origin.toLowerCase();
+    const routeDestination = route.destination.toLowerCase();
+    return (
+      originTerms[origin]?.some((term) => routeOrigin.includes(term)) &&
+      destinationTerms[dest]?.some((term) => routeDestination.includes(term))
+    );
+  });
+  const pricing =
+    databaseRoute
+      ? { reg: databaseRoute.regular, special: databaseRoute.special }
+      : ROUTE_RATES[`${origin}-${dest}`] ?? { reg: 15, special: 40 };
   const baseFare = isSpecial ? pricing.special : pricing.reg;
   const discountApplied = isDiscount && !isSpecial;
   const finalFare = discountApplied ? Math.round(baseFare * 0.8) : baseFare;
@@ -49,8 +150,8 @@ export default function FareGuidePage() {
 
   const filteredRoutes =
     selectedBrgy === "all"
-      ? TARIFF_ROUTES
-      : TARIFF_ROUTES.filter((r) => r.brgy === selectedBrgy);
+      ? tariffRoutes
+      : tariffRoutes.filter((r) => r.brgy === selectedBrgy);
 
   return (
     <div className="flex flex-col w-full gap-space-md">
@@ -281,6 +382,21 @@ export default function FareGuidePage() {
         className="flex flex-col gap-space-sm w-full"
         id="routes-container"
       >
+        {isLoadingRoutes && (
+          <p role="status" className="text-body-sm text-on-surface-variant">
+            Loading current fare routes...
+          </p>
+        )}
+        {routesError && (
+          <p role="alert" className="text-body-sm text-error">
+            {routesError}
+          </p>
+        )}
+        {!isLoadingRoutes && !routesError && filteredRoutes.length === 0 && (
+          <p className="text-body-sm text-on-surface-variant">
+            No verified fare routes are available for this barangay.
+          </p>
+        )}
         {filteredRoutes.map((route) => (
           <article
             key={route.id}

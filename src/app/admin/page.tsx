@@ -31,12 +31,33 @@ function StatusBadge({ status }: { status: ReportStatus }) {
       </span>
     );
   }
-  return (
-    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-surface-container-high text-on-primary-fixed">
-      <span className="material-symbols-outlined text-[14px]">
-        check_circle
+  if (status === "Rejected") {
+    return (
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-error-container text-on-error-container">
+        Rejected
       </span>
-      Resolved
+    );
+  }
+  if (status === "Duplicated" || status === "Cancelled") {
+    return (
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-surface-container-high text-on-surface-variant">
+        {status}
+      </span>
+    );
+  }
+  if (status === "Resolved") {
+    return (
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-primary-fixed text-on-primary-fixed">
+        <span className="material-symbols-outlined text-[14px]">
+          check_circle
+        </span>
+        Resolved
+      </span>
+    );
+  }
+  return (
+    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-surface-container-high text-on-surface-variant">
+      {status}
     </span>
   );
 }
@@ -70,7 +91,13 @@ function ReportsQueueContent() {
   const searchParams = useSearchParams();
   const initialToda = searchParams.get("toda") || "All TODAs";
 
-  const { reports, updateReportStatus, globalSearch, showToast } = useAdmin();
+  const {
+    reports,
+    updateReportStatus,
+    deleteReport,
+    globalSearch,
+    showToast,
+  } = useAdmin();
 
   const [selectedId, setSelectedId] = useState<string>(
     reports[0]?.id ?? "#PP-TAG-2025-8841"
@@ -128,10 +155,20 @@ function ReportsQueueContent() {
   const selectedReport: AdminReport | undefined =
     reports.find((r) => r.id === selectedId) ?? filteredReports[0] ?? reports[0];
 
-  const handleAction = (newStatus: ReportStatus, toastMsg: string) => {
+  const handleAction = async (newStatus: ReportStatus, toastMsg: string) => {
     if (!selectedReport) return;
-    updateReportStatus(selectedReport.id, newStatus);
-    showToast(`${selectedReport.id}: ${toastMsg}`);
+    if (await updateReportStatus(selectedReport.id, newStatus)) {
+      showToast(`${selectedReport.id}: ${toastMsg}`);
+    }
+  };
+
+  const handleDeleteReport = async () => {
+    if (!selectedReport || !window.confirm(`Permanently delete ${selectedReport.id}?`)) {
+      return;
+    }
+    if (await deleteReport(selectedReport.id)) {
+      showToast(`${selectedReport.id} was deleted.`);
+    }
   };
 
   const handleExportCsv = () => {
@@ -369,6 +406,9 @@ function ReportsQueueContent() {
                   label: `Escalated to TMO (${escalatedCount})`,
                 },
                 { key: "Resolved", label: `Resolved (${resolvedCount})` },
+                { key: "Rejected", label: "Rejected" },
+                { key: "Duplicated", label: "Duplicated" },
+                { key: "Cancelled", label: "Cancelled" },
               ] as const
             ).map((pill) => {
               const active = statusFilter === pill.key;
@@ -610,6 +650,13 @@ function ReportsQueueContent() {
                 task_alt
               </span>
               Mark Resolved &amp; Issue Refund
+            </button>
+            <button
+              type="button"
+              onClick={handleDeleteReport}
+              className="w-full h-10 px-4 rounded-lg border border-error text-error font-body-sm text-body-sm font-semibold hover:bg-error-container/40 cursor-pointer"
+            >
+              Delete Report
             </button>
           </div>
         </aside>

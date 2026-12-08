@@ -35,8 +35,14 @@ function TodaRegistryContent() {
   const searchParams = useSearchParams();
   const initialCode = searchParams.get("code");
 
-  const { todas, addToda, updateTodaStatus, globalSearch, showToast } =
-    useAdmin();
+  const {
+    todas,
+    addToda,
+    updateTodaStatus,
+    deleteToda,
+    globalSearch,
+    showToast,
+  } = useAdmin();
 
   const [selectedCode, setSelectedCode] = useState<string>(
     initialCode && todas.some((t) => t.code === initialCode)
@@ -107,11 +113,11 @@ function TodaRegistryContent() {
     showToast(`Exported ${filteredTodas.length} TODA records.`);
   };
 
-  const handleRegisterSubmit = (e: React.FormEvent) => {
+  const handleRegisterSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const code = newToda.code.trim().toUpperCase();
     if (!code || !newToda.name.trim()) return;
-    addToda({
+    const created = await addToda({
       code,
       name: newToda.name.trim(),
       district: newToda.district,
@@ -128,6 +134,7 @@ function TodaRegistryContent() {
       inspection: "Last Inspection: Today",
       incidents: "0 reports this month • 100% resolved within 72h",
     });
+    if (!created) return;
     setSelectedCode(code);
     setRegisterModalOpen(false);
     setNewToda({
@@ -140,6 +147,25 @@ function TodaRegistryContent() {
       location: "",
     });
     showToast(`Registered ${code} in TODA Franchise Directory.`);
+  };
+
+  const handleUpdateStatus = async (code: string, status: TodaStanding) => {
+    if (await updateTodaStatus(code, status)) {
+      showToast(`${code} standing updated to ${status}.`);
+    }
+  };
+
+  const handleDeleteToda = async () => {
+    if (
+      !selectedToda ||
+      !window.confirm(`Permanently delete ${selectedToda.code}?`)
+    ) {
+      return;
+    }
+    if (await deleteToda(selectedToda.code)) {
+      setSelectedCode("");
+      showToast(`${selectedToda.code} was deleted.`);
+    }
   };
 
   const compliantCount =
@@ -510,10 +536,7 @@ function TodaRegistryContent() {
               <button
                 type="button"
                 onClick={() => {
-                  updateTodaStatus(selectedToda.code, "Probation");
-                  showToast(
-                    `Compliance notice issued to ${selectedToda.code} (${selectedToda.president}).`
-                  );
+                  void handleUpdateStatus(selectedToda.code, "Probation");
                 }}
                 className="w-full h-11 rounded-lg bg-secondary-container text-on-secondary-fixed text-label-md font-label-md font-semibold hover:bg-secondary-fixed-dim transition-all duration-200 active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
               >
@@ -529,12 +552,7 @@ function TodaRegistryContent() {
                     selectedToda.status === "Suspended"
                       ? "Good Standing"
                       : "Suspended";
-                  updateTodaStatus(selectedToda.code, nextStatus);
-                  showToast(
-                    nextStatus === "Suspended"
-                      ? `${selectedToda.code} franchise suspended pending TMO hearing.`
-                      : `${selectedToda.code} franchise reinstated to Good Standing.`
-                  );
+                  void handleUpdateStatus(selectedToda.code, nextStatus);
                 }}
                 className="w-full h-11 rounded-lg border border-error text-error text-label-md font-label-md font-semibold hover:bg-error-container/50 transition-all duration-200 active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
               >
@@ -544,6 +562,13 @@ function TodaRegistryContent() {
                     ? "Reinstate Franchise"
                     : "Suspend Franchise"}
                 </span>
+              </button>
+              <button
+                type="button"
+                onClick={handleDeleteToda}
+                className="w-full h-10 rounded-lg border border-error text-error text-label-md font-label-md font-semibold hover:bg-error-container/40 cursor-pointer"
+              >
+                Delete TODA Record
               </button>
             </div>
           </aside>

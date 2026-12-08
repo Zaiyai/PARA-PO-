@@ -36,8 +36,15 @@ function FareMatrixContent() {
   const searchParams = useSearchParams();
   const initialQuery = searchParams.get("q") || "";
 
-  const { fareRoutes, updateFareRoute, addFareRoute, globalSearch, showToast } =
-    useAdmin();
+  const {
+    fareRoutes,
+    todas,
+    updateFareRoute,
+    addFareRoute,
+    deleteFareRoute,
+    globalSearch,
+    showToast,
+  } = useAdmin();
 
   const [selectedCode, setSelectedCode] = useState<string>(
     fareRoutes[0]?.code ?? "WBNHS-TODA #04"
@@ -61,6 +68,7 @@ function FareMatrixContent() {
     code: "",
     origin: "",
     destination: "",
+    todaCode: "",
     distance: "2.0 km",
     barangayKey: "western-bicutan" as FareRouteRecord["barangayKey"],
     regular: "15.00",
@@ -95,25 +103,31 @@ function FareMatrixContent() {
     });
   }, [fareRoutes, localSearch, globalSearch, statusFilter, barangayFilter]);
 
-  const handleSavePublish = () => {
+  const handleSavePublish = async () => {
     if (!selectedRoute) return;
     const reg = parseFloat(draftRegular);
     const soloVal = parseFloat(draftSolo);
     const validReg = !isNaN(reg) && reg >= 0 ? reg : selectedRoute.regular;
     const validSolo = !isNaN(soloVal) && soloVal >= 0 ? soloVal : selectedRoute.solo;
     const disc = Math.round(validReg * 0.8 * 100) / 100;
-    updateFareRoute(selectedRoute.code, {
+    if (await updateFareRoute(selectedRoute.code, {
       regular: validReg,
       discount: disc,
       solo: validSolo,
       status: "Verified",
-    });
-    showToast(`Published updated tariff for ${selectedRoute.code}.`);
+    })) {
+      showToast(`Published updated tariff for ${selectedRoute.code}.`);
+    }
   };
 
-  const handleAddRouteSubmit = (e: React.FormEvent) => {
+  const handleAddRouteSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newRoute.code.trim() || !newRoute.origin.trim() || !newRoute.destination.trim()) {
+    if (
+      !newRoute.code.trim() ||
+      !newRoute.origin.trim() ||
+      !newRoute.destination.trim() ||
+      !newRoute.todaCode
+    ) {
       return;
     }
     const reg = parseFloat(newRoute.regular) || 15;
@@ -134,19 +148,40 @@ function FareMatrixContent() {
       reports: "0 incidents flagged",
       status: "Verified",
     };
-    addFareRoute(created);
+    if (
+      !(await addFareRoute(
+        created,
+        newRoute.todaCode,
+        newRoute.origin.trim(),
+        newRoute.destination.trim()
+      ))
+    ) return;
     handleSelectRow(created);
     setAddModalOpen(false);
     setNewRoute({
       code: "",
       origin: "",
       destination: "",
+      todaCode: "",
       distance: "2.0 km",
       barangayKey: "western-bicutan",
       regular: "15.00",
       solo: "40.00",
     });
     showToast(`Added route tariff ${created.code} to Official Fare Matrix.`);
+  };
+
+  const handleDeleteRoute = async () => {
+    if (
+      !selectedRoute ||
+      !window.confirm(`Permanently delete fare route ${selectedRoute.code}?`)
+    ) {
+      return;
+    }
+    if (await deleteFareRoute(selectedRoute.code)) {
+      setSelectedCode("");
+      showToast(`${selectedRoute.code} was deleted.`);
+    }
   };
 
   const verifiedCount =
@@ -514,14 +549,28 @@ function FareMatrixContent() {
               <button
                 type="button"
                 onClick={() => {
-                  updateFareRoute(selectedRoute.code, { status: "Flagged" });
-                  showToast(
-                    `${selectedRoute.code} flagged for TMO tariff audit.`
-                  );
+                  void (async () => {
+                    if (
+                      await updateFareRoute(selectedRoute.code, {
+                        status: "Flagged",
+                      })
+                    ) {
+                      showToast(
+                        `${selectedRoute.code} flagged for TMO tariff audit.`
+                      );
+                    }
+                  })();
                 }}
                 className="w-full h-11 rounded-lg bg-surface-container-lowest border border-error text-error text-body-sm font-body-sm font-semibold hover:bg-error-container/40 transition-all duration-200 active:scale-95 cursor-pointer"
               >
                 Flag for TMO Audit
+              </button>
+              <button
+                type="button"
+                onClick={handleDeleteRoute}
+                className="w-full h-10 rounded-lg border border-error text-error text-body-sm font-body-sm font-semibold hover:bg-error-container/40 cursor-pointer"
+              >
+                Delete Fare Route
               </button>
             </div>
           </aside>
@@ -565,6 +614,26 @@ function FareMatrixContent() {
                   placeholder="WBNHS-TODA #09"
                   className="w-full h-10 px-3 rounded-lg border border-outline-variant bg-surface text-body-sm"
                 />
+              </div>
+              <div>
+                <label className="block text-body-sm font-semibold mb-1">
+                  TODA
+                </label>
+                <select
+                  required
+                  value={newRoute.todaCode}
+                  onChange={(e) =>
+                    setNewRoute({ ...newRoute, todaCode: e.target.value })
+                  }
+                  className="w-full h-10 px-3 rounded-lg border border-outline-variant bg-surface text-body-sm"
+                >
+                  <option value="">Select a registered TODA</option>
+                  {todas.map((toda) => (
+                    <option key={toda.code} value={toda.code}>
+                      {toda.code} — {toda.barangay}
+                    </option>
+                  ))}
+                </select>
               </div>
               <div>
                 <label className="block text-body-sm font-semibold mb-1">
