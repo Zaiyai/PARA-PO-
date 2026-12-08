@@ -70,7 +70,6 @@ export interface AdminRoleRecord {
   roleTitle: string;
   department: string;
   accessLevel: "Super Admin" | "Moderator" | "Dispatcher" | "Read-Only Audit";
-  status: "Active" | "Inactive";
 }
 
 export interface AuditChange {
@@ -407,7 +406,6 @@ export const INITIAL_ADMIN_ROLES: AdminRoleRecord[] = [
     roleTitle: "TFRB Chief",
     department: "TFRB Executive",
     accessLevel: "Super Admin",
-    status: "Active",
   },
   {
     id: "role-2",
@@ -415,7 +413,6 @@ export const INITIAL_ADMIN_ROLES: AdminRoleRecord[] = [
     roleTitle: "TMO Operations",
     department: "Traffic Mgmt.",
     accessLevel: "Moderator",
-    status: "Active",
   },
   {
     id: "role-3",
@@ -423,7 +420,6 @@ export const INITIAL_ADMIN_ROLES: AdminRoleRecord[] = [
     roleTitle: "POSO Night Dispatch",
     department: "POSO Command",
     accessLevel: "Dispatcher",
-    status: "Active",
   },
   {
     id: "role-4",
@@ -431,7 +427,6 @@ export const INITIAL_ADMIN_ROLES: AdminRoleRecord[] = [
     roleTitle: "System Audit",
     department: "External QA",
     accessLevel: "Read-Only Audit",
-    status: "Active",
   },
 ];
 

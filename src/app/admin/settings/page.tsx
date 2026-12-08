@@ -95,7 +95,6 @@ export default function SystemSettingsPage() {
       roleTitle: newRole.roleTitle.trim() || "Field Dispatcher",
       department: newRole.department.trim() || "POSO Command",
       accessLevel: newRole.accessLevel,
-      status: "Active",
     });
     addAuditChange(`Added ${newRole.name.trim()} (${newRole.accessLevel})`);
     setRoleModalOpen(false);
@@ -456,7 +455,6 @@ export default function SystemSettingsPage() {
                     <th className="py-3 pr-4">Name &amp; Role</th>
                     <th className="py-3 px-4">Department</th>
                     <th className="py-3 px-4">Access Level</th>
-                    <th className="py-3 px-4">Status</th>
                     <th className="py-3 pl-4 text-right">Actions</th>
                   </tr>
                 </thead>
@@ -490,12 +488,6 @@ export default function SystemSettingsPage() {
                           }`}
                         >
                           {role.accessLevel}
-                        </span>
-                      </td>
-                      <td className="py-3 px-4">
-                        <span className="inline-flex items-center gap-1 text-primary font-medium">
-                          <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-                          {role.status}
                         </span>
                       </td>
                       <td className="py-3 pl-4 text-right">
