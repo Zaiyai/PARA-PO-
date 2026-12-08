@@ -195,11 +195,11 @@ function TodaRegistryContent() {
               groups
             </span>
           </div>
-          <div className="flex items-baseline justify-between gap-2">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1.5">
             <span className="text-headline-lg font-headline-lg text-on-surface">
               {38 + (todas.length - 6)}
             </span>
-            <span className="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed text-label-sm font-label-sm">
+            <span className="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed text-label-sm font-label-sm whitespace-nowrap">
               District 1 &amp; 2
             </span>
           </div>
@@ -214,11 +214,11 @@ function TodaRegistryContent() {
               two_wheeler
             </span>
           </div>
-          <div className="flex items-baseline justify-between gap-2">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1.5">
             <span className="text-headline-lg font-headline-lg text-on-surface">
               4,210
             </span>
-            <span className="px-2.5 py-0.5 rounded-full bg-surface-container-low text-primary text-label-sm font-label-sm">
+            <span className="px-2.5 py-0.5 rounded-full bg-surface-container-low text-primary text-label-sm font-label-sm whitespace-nowrap">
               +45 this quarter
             </span>
           </div>
@@ -233,11 +233,11 @@ function TodaRegistryContent() {
               verified
             </span>
           </div>
-          <div className="flex items-baseline justify-between gap-2">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1.5">
             <span className="text-headline-lg font-headline-lg text-on-surface">
               {compliantCount}
             </span>
-            <span className="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed text-label-sm font-label-sm">
+            <span className="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed text-label-sm font-label-sm whitespace-nowrap">
               92.1% Tarifa posted
             </span>
           </div>
@@ -252,11 +252,11 @@ function TodaRegistryContent() {
               gavel
             </span>
           </div>
-          <div className="flex items-baseline justify-between gap-2">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1.5">
             <span className="text-headline-lg font-headline-lg text-error">
               {probationCount + suspendedCount}
             </span>
-            <span className="px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container text-label-sm font-label-sm">
+            <span className="px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container text-label-sm font-label-sm whitespace-nowrap">
               Pending TMO review
             </span>
           </div>

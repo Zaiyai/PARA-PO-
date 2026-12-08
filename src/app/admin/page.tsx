@@ -226,11 +226,11 @@ function ReportsQueueContent() {
                 analytics
               </span>
             </div>
-            <div className="mt-3 flex items-baseline justify-between gap-2">
+            <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1.5">
               <span className="font-headline-lg text-headline-lg text-on-surface">
                 167
               </span>
-              <span className="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant">
+              <span className="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant whitespace-nowrap">
                 +12% vs last mo
               </span>
             </div>
@@ -245,11 +245,11 @@ function ReportsQueueContent() {
                 pending_actions
               </span>
             </div>
-            <div className="mt-3 flex items-baseline justify-between gap-2">
+            <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1.5">
               <span className="font-headline-lg text-headline-lg text-on-surface">
                 {pendingCount}
               </span>
-              <span className="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant">
+              <span className="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant whitespace-nowrap">
                 Avg wait: 4.2h
               </span>
             </div>
@@ -264,11 +264,11 @@ function ReportsQueueContent() {
                 gavel
               </span>
             </div>
-            <div className="mt-3 flex items-baseline justify-between gap-2">
+            <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1.5">
               <span className="font-headline-lg text-headline-lg text-on-surface">
                 {hearingCount}
               </span>
-              <span className="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant">
+              <span className="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant whitespace-nowrap">
                 72-hr SLA active
               </span>
             </div>
@@ -283,11 +283,11 @@ function ReportsQueueContent() {
                 verified
               </span>
             </div>
-            <div className="mt-3 flex items-baseline justify-between gap-2">
+            <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1.5">
               <span className="font-headline-lg text-headline-lg text-on-surface">
                 {resolvedCount + 3}
               </span>
-              <span className="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed">
+              <span className="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed whitespace-nowrap">
                 ₱18,450 refunded
               </span>
             </div>

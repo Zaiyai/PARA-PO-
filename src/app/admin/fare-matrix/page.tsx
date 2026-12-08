@@ -201,11 +201,11 @@ function FareMatrixContent() {
           <p className="text-label-sm font-label-sm text-on-surface-variant uppercase">
             ACTIVE ROUTES
           </p>
-          <div className="flex items-baseline justify-between mt-2">
+          <div className="flex flex-wrap items-baseline justify-between mt-2 gap-x-2 gap-y-1.5">
             <span className="text-headline-lg font-headline-lg text-on-surface">
               {142 + (fareRoutes.length - 6)}
             </span>
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-primary-fixed text-on-primary-fixed-variant">
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-primary-fixed text-on-primary-fixed-variant whitespace-nowrap">
               Across 38 TODAs
             </span>
           </div>
@@ -214,11 +214,11 @@ function FareMatrixContent() {
           <p className="text-label-sm font-label-sm text-on-surface-variant uppercase">
             BASE REGULAR FARE
           </p>
-          <div className="flex items-baseline justify-between mt-2">
+          <div className="flex flex-wrap items-baseline justify-between mt-2 gap-x-2 gap-y-1.5">
             <span className="text-headline-lg font-headline-lg text-on-surface">
               ₱14.00
             </span>
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-surface-container text-on-surface-variant">
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-surface-container text-on-surface-variant whitespace-nowrap">
               First 1.5 km
             </span>
           </div>
@@ -227,11 +227,11 @@ function FareMatrixContent() {
           <p className="text-label-sm font-label-sm text-on-surface-variant uppercase">
             STUDENT / PWD / SENIOR
           </p>
-          <div className="flex items-baseline justify-between mt-2">
+          <div className="flex flex-wrap items-baseline justify-between mt-2 gap-x-2 gap-y-1.5">
             <span className="text-headline-lg font-headline-lg text-on-surface">
               20% Off
             </span>
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-secondary-fixed text-on-secondary-fixed-variant">
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-secondary-fixed text-on-secondary-fixed-variant whitespace-nowrap">
               RA 11314 Mandated
             </span>
           </div>
@@ -240,11 +240,11 @@ function FareMatrixContent() {
           <p className="text-label-sm font-label-sm text-on-surface-variant uppercase">
             TARIFA COMPLIANCE
           </p>
-          <div className="flex items-baseline justify-between mt-2">
+          <div className="flex flex-wrap items-baseline justify-between mt-2 gap-x-2 gap-y-1.5">
             <span className="text-headline-lg font-headline-lg text-primary">
               92.1%
             </span>
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-surface-container-low text-on-surface-variant">
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-surface-container-low text-on-surface-variant whitespace-nowrap">
               Last audit: Oct 2025
             </span>
           </div>

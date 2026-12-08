@@ -70,11 +70,11 @@ export default function AdminAnalyticsPage() {
               analytics
             </span>
           </div>
-          <div className="flex items-baseline justify-between gap-2">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1.5">
             <span className="text-headline-lg font-headline-lg text-on-surface">
               {dataset.totalComplaints}
             </span>
-            <span className="px-2.5 py-1 rounded-full bg-error-container text-on-error-container text-label-sm font-label-sm">
+            <span className="px-2.5 py-1 rounded-full bg-error-container text-on-error-container text-label-sm font-label-sm whitespace-nowrap">
               {dataset.totalDelta}
             </span>
           </div>
@@ -89,11 +89,11 @@ export default function AdminAnalyticsPage() {
               schedule
             </span>
           </div>
-          <div className="flex items-baseline justify-between gap-2">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1.5">
             <span className="text-headline-lg font-headline-lg text-on-surface">
               {dataset.avgResolution}
             </span>
-            <span className="px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed text-label-sm font-label-sm">
+            <span className="px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed text-label-sm font-label-sm whitespace-nowrap">
               {dataset.slaBadge}
             </span>
           </div>
@@ -108,11 +108,11 @@ export default function AdminAnalyticsPage() {
               school
             </span>
           </div>
-          <div className="flex items-baseline justify-between gap-2">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1.5">
             <span className="text-headline-lg font-headline-lg text-on-surface">
               {dataset.ra11314Compliance}
             </span>
-            <span className="px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed text-label-sm font-label-sm">
+            <span className="px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed text-label-sm font-label-sm whitespace-nowrap">
               20% Student Discount
             </span>
           </div>
@@ -127,11 +127,11 @@ export default function AdminAnalyticsPage() {
               payments
             </span>
           </div>
-          <div className="flex items-baseline justify-between gap-2">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1.5">
             <span className="text-headline-lg font-headline-lg text-on-surface">
               {dataset.refundsIssued}
             </span>
-            <span className="px-2.5 py-1 rounded-full bg-surface-container-high text-on-primary-fixed-variant text-label-sm font-label-sm">
+            <span className="px-2.5 py-1 rounded-full bg-surface-container-high text-on-primary-fixed-variant text-label-sm font-label-sm whitespace-nowrap">
               {dataset.resolvedCount}
             </span>
           </div>
