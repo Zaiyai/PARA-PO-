@@ -1,4 +1,7 @@
-# PARA-PO!
+<div align="center">
+  <h1><strong>P A R A - P O !</strong></h1>
+  <img src="assets/para-po-logo.png" alt="para po logo" width="200"/>
+</div> <br>
 
 Ang PARA PO! ay nangangahulugang 
 *“Plataporma ng Agarang Reklamo at Aksyon para sa Pasaherong Ordinaryo.”* 
